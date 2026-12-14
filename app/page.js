@@ -478,7 +478,7 @@ export default function Home() {
       {/* Love Meter */}
       <section id="meter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             The Love Meter
           </h2>
 
@@ -524,7 +524,7 @@ export default function Home() {
       {/* Reasons */}
       <section id="reasons" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 gold-accent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             Why I Love You So Much, Soh Soh
           </h2>
 
@@ -552,7 +552,7 @@ export default function Home() {
       {/* Memories */}
       <section id="memories" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             Our Sweet Memories 💭
           </h2>
 
@@ -587,7 +587,7 @@ export default function Home() {
       {/* Quotes */}
       <section id="quotes" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             Love Quotes For You 💬
           </h2>
 
@@ -628,7 +628,7 @@ export default function Home() {
       {/* Rose Garden */}
       <section id="garden" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             A Rose Garden For Soh Soh 🌹
           </h2>
 
@@ -686,7 +686,7 @@ export default function Home() {
       {/* Love Letter */}
       <section id="letter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             A Love Letter For Soh Soh 💌
           </h2>
 
@@ -758,7 +758,7 @@ export default function Home() {
       {/* Timeline */}
       <section id="timeline" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
             Our Love Story
           </h2>
 
@@ -822,4 +822,5 @@ export default function Home() {
     </main>
   );
 }
+
 
