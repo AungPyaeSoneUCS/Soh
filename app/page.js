@@ -384,11 +384,11 @@ export default function Home() {
             For the most beautiful girl in my world
           </p>
 
-          <h1 className="font-dancing text-5xl sm:text-6xl md:text-8xl mb-4 glow-text leading-tight px-1">
+          <h1 className="font-dancing font-bold text-4xl sm:text-6xl md:text-8xl mb-4 text-white glow-text leading-tight px-1 drop-shadow-[0_2px_12px_rgba(255,255,255,0.2)]">
             Soh Soh, How Much I Love You
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/85 mb-3 max-w-3xl mx-auto min-h-[2.2em]">
+          <p className="text-lg sm:text-xl md:text-2xl text-white/95 mb-3 max-w-3xl mx-auto min-h-[2.2em] font-medium">
             <span className="gold-accent">
               <TypingText text="Every heartbeat of mine whispers your name..." speed={45} />
             </span>
@@ -447,10 +447,10 @@ export default function Home() {
       {/* Photo Gallery */}
       <section id="gallery" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-4 glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-4 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             My Beautiful Soh Soh
           </h2>
-          <p className="text-center text-white/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-white/90 text-base sm:text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium">
             Every photo of you is a reminder of how lucky I am to love you. 🌸
           </p>
 
@@ -478,7 +478,7 @@ export default function Home() {
       {/* Love Meter */}
       <section id="meter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             The Love Meter
           </h2>
 
@@ -524,7 +524,7 @@ export default function Home() {
       {/* Reasons */}
       <section id="reasons" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             Why I Love You So Much, Soh Soh
           </h2>
 
@@ -552,7 +552,7 @@ export default function Home() {
       {/* Memories */}
       <section id="memories" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             Our Sweet Memories 💭
           </h2>
 
@@ -587,7 +587,7 @@ export default function Home() {
       {/* Quotes */}
       <section id="quotes" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             Love Quotes For You 💬
           </h2>
 
@@ -628,7 +628,7 @@ export default function Home() {
       {/* Rose Garden */}
       <section id="garden" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             A Rose Garden For Soh Soh 🌹
           </h2>
 
@@ -686,7 +686,7 @@ export default function Home() {
       {/* Love Letter */}
       <section id="letter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             A Love Letter For Soh Soh 💌
           </h2>
 
@@ -736,17 +736,17 @@ export default function Home() {
       <section className="py-12 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="glass-card rounded-3xl p-8 md:p-10 violet-glow reveal-on-scroll">
-            <h2 className="font-dancing text-4xl md:text-5xl text-center mb-8 glow-text">Our Special Dates</h2>
+            <h2 className="font-dancing font-bold text-3xl sm:text-4xl md:text-5xl text-center mb-8 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">Our Special Dates</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
               <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
                 <div className="text-3xl mb-2">🎂</div>
-                <p className="text-white/70 text-sm uppercase tracking-widest mb-2">Soh Soh&apos;s Birthday</p>
+                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">Soh Soh&apos;s Birthday</p>
                 <p className="text-2xl font-semibold text-white">30 July 2002</p>
                 <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Ei Wai Lwin Htet</p>
               </div>
               <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
                 <div className="text-3xl mb-2">🎉</div>
-                <p className="text-white/70 text-sm uppercase tracking-widest mb-2">My Birthday</p>
+                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">My Birthday</p>
                 <p className="text-2xl font-semibold text-white">13 October 2002</p>
                 <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Aung Pyae Sone</p>
               </div>
@@ -758,7 +758,7 @@ export default function Home() {
       {/* Timeline */}
       <section id="timeline" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 text-white glow-text">
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
             Our Love Story
           </h2>
 
@@ -815,12 +815,14 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="py-8 text-center text-white/60 text-sm space-y-2">
+      <footer className="py-8 text-center text-white/80 text-sm space-y-2">
         <p>Made with 💜 by Aung Pyae Sone for Soh Soh (Ei Wai Lwin Htet)</p>
-        <p className="text-white/45">Her birthday: 30 July 2002 • My birthday: 13 October 2002</p>
+        <p className="text-white/65">Her birthday: 30 July 2002 • My birthday: 13 October 2002</p>
       </footer>
     </main>
   );
 }
+
+
 
 
