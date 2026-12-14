@@ -641,7 +641,7 @@ export default function Home() {
             </div>
 
             <div
-              className="relative h-72 sm:h-80 md:h-96 bg-gradient-to-b from-purple-900/20 to-pink-900/20 rounded-2xl overflow-hidden cursor-crosshair border-2 border-white/20 touch-manipulation"
+              className="relative h-72 sm:h-80 md:h-96 bg-white/5 rounded-2xl overflow-hidden cursor-crosshair border border-white/15 touch-manipulation"
               onClick={plantRose}
               role="button"
               tabIndex={0}
