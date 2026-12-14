@@ -21,7 +21,27 @@ const poppins = Poppins({
 
 export const metadata = {
   title: "Soh Soh 💕",
-  description: "A little love page made by AungPyaeSone for Soh Soh (Ei Wai Lwin Htet).",
+  description: "A little love page made by Aung Pyae Sone for Soh Soh (Ei Wai Lwin Htet).",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Soh Soh",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+  },
+};
+
+export const viewport = {
+  themeColor: "#8b5cf6",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }) {

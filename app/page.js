@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -64,12 +64,49 @@ export default function Home() {
   const [flipped, setFlipped] = useState({});
   const [roses, setRoses] = useState([]);
   const [roseBursts, setRoseBursts] = useState([]);
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const roseId = useRef(0);
   const burstId = useRef(0);
   const heartsContainerRef = useRef(null);
   const rosesContainerRef = useRef(null);
   const butterfliesContainerRef = useRef(null);
   const particlesContainerRef = useRef(null);
+
+  // PWA: service worker + install prompt
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const onInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+      setIsInstalled(true);
+    }
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  const handleInstall = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try {
+      await installPrompt.userChoice;
+    } catch {}
+    setInstallPrompt(null);
+  };
 
   // Love counter
   useEffect(() => {
@@ -269,34 +306,84 @@ export default function Home() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white/10 backdrop-blur-lg shadow-xl z-50 border-b border-white/10">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <div className="font-dancing text-3xl luxury-text text-purple-200">💕 Soh Soh</div>
-            <div className="hidden md:flex space-x-6 text-sm lg:text-base">
+        <div className="container mx-auto px-4 py-3 md:py-4">
+          <div className="flex justify-between items-center gap-3">
+            <a href="#home" className="font-dancing text-2xl sm:text-3xl luxury-text text-purple-200 leading-none">💕 Soh Soh</a>
+            <div className="hidden md:flex items-center space-x-5 text-sm lg:text-base">
               <a href="#home" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Home</a>
-              <a href="#gallery" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Soh Soh</a>
+              <a href="#gallery" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Photos</a>
               <a href="#meter" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Love Meter</a>
               <a href="#reasons" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Reasons</a>
               <a href="#memories" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Memories</a>
-              <a href="#letter" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Love Letter</a>
-              <a href="#garden" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Rose Garden</a>
+              <a href="#letter" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Letter</a>
+              <a href="#garden" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Garden</a>
+              {installPrompt && !isInstalled && (
+                <button onClick={handleInstall} className="modern-button text-white px-4 py-2 rounded-full text-sm font-semibold">
+                  Install App
+                </button>
+              )}
             </div>
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              className="md:hidden modern-button text-white px-3 py-2 rounded-xl"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+            >
+              <span className="text-xl leading-none">{menuOpen ? "✕" : "☰"}</span>
+            </button>
           </div>
+
+          {menuOpen && (
+            <div className="md:hidden mt-3 pb-2 border-t border-white/10 pt-3">
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                {[
+                  ["Home", "#home"],
+                  ["Photos", "#gallery"],
+                  ["Love Meter", "#meter"],
+                  ["Reasons", "#reasons"],
+                  ["Memories", "#memories"],
+                  ["Letter", "#letter"],
+                  ["Garden", "#garden"],
+                  ["Our Story", "#timeline"],
+                ].map(([label, href]) => (
+                  <a
+                    key={href}
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+              {installPrompt && !isInstalled && (
+                <button
+                  onClick={() => { handleInstall(); setMenuOpen(false); }}
+                  className="modern-button text-white w-full mt-3 px-4 py-3 rounded-xl font-semibold"
+                >
+                  📲 Install Soh Soh App
+                </button>
+              )}
+              {isInstalled && (
+                <p className="text-center text-pink-100/80 text-sm mt-3">💜 App installed</p>
+              )}
+            </div>
+          )}
         </div>
       </nav>
 
       {/* Hero */}
-      <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-28 pb-12 relative">
-        <div className="text-center max-w-5xl mx-auto">
-          <div className="mb-6">
-            <div className="heart-beat text-7xl md:text-8xl">💖</div>
+      <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-24 sm:pt-28 pb-12 relative">
+        <div className="text-center max-w-5xl mx-auto w-full">
+          <div className="mb-5 sm:mb-6">
+            <div className="heart-beat text-6xl sm:text-7xl md:text-8xl">💖</div>
           </div>
 
-          <p className="text-lg md:text-2xl text-pink-100/90 mb-4 font-playfair tracking-wide">
+          <p className="text-base sm:text-lg md:text-2xl text-pink-100/90 mb-4 font-playfair tracking-wide">
             For the most beautiful girl in my world
           </p>
 
-          <h1 className="font-dancing text-6xl md:text-8xl mb-4 glow-text leading-tight">
+          <h1 className="font-dancing text-5xl sm:text-6xl md:text-8xl mb-4 glow-text leading-tight px-1">
             Soh Soh, How Much I Love You
           </h1>
 
@@ -307,40 +394,45 @@ export default function Home() {
             Ei Wai Lwin Htet <span className="text-pink-200">(my lovely Soh Soh)</span>
           </p>
 
-          <div className="mb-10 flex flex-col lg:flex-row items-center justify-center gap-8">
-            <div className="photo-frame w-64 h-80 md:w-72 md:h-96 relative shrink-0 reveal-on-scroll">
+          <div className="mb-10 flex flex-col lg:flex-row items-center justify-center gap-6 md:gap-8">
+            <div className="photo-frame w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 relative shrink-0 reveal-on-scroll">
               <Image
                 src={FEATURED_PHOTO}
                 alt="Soh Soh"
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 256px, 288px"
+                sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 288px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-purple-900/45 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-0 right-0 text-center">
-                <span className="font-dancing text-2xl text-white drop-shadow-lg">My beautiful Soh Soh</span>
+              <div className="absolute bottom-3 left-0 right-0 text-center px-2">
+                <span className="font-dancing text-xl sm:text-2xl text-white drop-shadow-lg">My beautiful Soh Soh</span>
               </div>
             </div>
 
             <div className="text-center lg:text-left">
-              <p className="text-2xl md:text-3xl text-white/90 mb-4">
+              <p className="text-xl sm:text-2xl md:text-3xl text-white/90 mb-4">
                 <span className="gold-accent">If I could count all the ways...</span>
               </p>
-              <div className="text-6xl md:text-8xl font-bold text-purple-300 love-counter" id="loveCounter">
+              <div className="text-5xl sm:text-6xl md:text-8xl font-bold text-purple-300 love-counter break-all" id="loveCounter">
                 {typeof loveCount === "number" ? loveCount.toLocaleString() : loveCount}
               </div>
-              <p className="text-xl text-white/75 mt-2"><span className="gold-accent">reasons and counting...</span></p>
+              <p className="text-lg sm:text-xl text-white/75 mt-2"><span className="gold-accent">reasons and counting...</span></p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={() => scrollToSection("meter")} className="modern-button text-white px-8 py-4 rounded-full font-semibold">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center max-w-md sm:max-w-none mx-auto">
+            <button onClick={() => scrollToSection("meter")} className="modern-button text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold w-full sm:w-auto">
               💓 Measure My Love
             </button>
-            <button onClick={startLoveExplosion} className="modern-button text-white px-8 py-4 rounded-full font-semibold">
+            <button onClick={startLoveExplosion} className="modern-button text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold w-full sm:w-auto">
               💝 Show Me The Love
             </button>
+            {installPrompt && !isInstalled && (
+              <button onClick={handleInstall} className="modern-button text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold w-full sm:w-auto md:hidden">
+                📲 Install App
+              </button>
+            )}
           </div>
         </div>
 
@@ -350,7 +442,7 @@ export default function Home() {
         <div className="enhanced-sparkle text-2xl" style={{ top: "40%", right: "25%", animationDelay: "1.5s" }}>✨</div>
       </section>
       {/* Photo Gallery */}
-      <section id="gallery" className="py-20 px-4">
+      <section id="gallery" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-4 glow-text">
             My Beautiful Soh Soh
@@ -381,7 +473,7 @@ export default function Home() {
       </section>
 
       {/* Love Meter */}
-      <section id="meter" className="py-20 px-4">
+      <section id="meter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             The Love Meter
@@ -427,7 +519,7 @@ export default function Home() {
         </div>
       </section>
       {/* Reasons */}
-      <section id="reasons" className="py-20 px-4">
+      <section id="reasons" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 gold-accent">
             Why I Love You So Much, Soh Soh
@@ -455,7 +547,7 @@ export default function Home() {
       </section>
 
       {/* Memories */}
-      <section id="memories" className="py-20 px-4">
+      <section id="memories" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             Our Sweet Memories 💭
@@ -490,7 +582,7 @@ export default function Home() {
         </div>
       </section>
       {/* Quotes */}
-      <section id="quotes" className="py-20 px-4">
+      <section id="quotes" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             Love Quotes For You 💬
@@ -531,7 +623,7 @@ export default function Home() {
       </section>
 
       {/* Rose Garden */}
-      <section id="garden" className="py-20 px-4">
+      <section id="garden" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             A Rose Garden For Soh Soh 🌹
@@ -546,7 +638,7 @@ export default function Home() {
             </div>
 
             <div
-              className="relative h-96 bg-gradient-to-b from-purple-900/20 to-pink-900/20 rounded-2xl overflow-hidden cursor-crosshair border-2 border-white/20"
+              className="relative h-72 sm:h-80 md:h-96 bg-gradient-to-b from-purple-900/20 to-pink-900/20 rounded-2xl overflow-hidden cursor-crosshair border-2 border-white/20 touch-manipulation"
               onClick={plantRose}
               role="button"
               tabIndex={0}
@@ -589,7 +681,7 @@ export default function Home() {
       </section>
 
       {/* Love Letter */}
-      <section id="letter" className="py-20 px-4">
+      <section id="letter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             A Love Letter For Soh Soh 💌
@@ -661,7 +753,7 @@ export default function Home() {
       </section>
 
       {/* Timeline */}
-      <section id="timeline" className="py-20 px-4">
+      <section id="timeline" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
             Our Love Story
@@ -723,3 +815,4 @@ export default function Home() {
     </main>
   );
 }
+
