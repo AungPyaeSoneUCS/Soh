@@ -1,69 +1,725 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const PHOTOS = [
+  "/photo/001.jpg",
+  "/photo/002.jpg",
+  "/photo/003.jpg",
+  "/photo/004.jpg",
+  "/photo/005.jpg",
+  "/photo/006.jpg",
+  "/photo/007.jpg",
+  "/photo/008.jpg",
+  "/photo/009.jpg",
+  "/photo/010.jpg",
+  "/photo/011.jpg",
+  "/photo/012.jpg",
+];
+
+const FEATURED_PHOTO = "/photo/001.jpg";
+
+const LOVE_QUOTES = [
+  { quote: "Love is not about how many days, months, or years you have been together. Love is about how much you love each other every single day.", author: "Unknown" },
+  { quote: "I love you not only for what you are, but for what I am when I am with you.", author: "Elizabeth Barrett Browning" },
+  { quote: "You are my today and all of my tomorrows.", author: "Leo Christopher" },
+  { quote: "In your smile, Soh Soh, I found my favorite place.", author: "From my heart" },
+  { quote: "You make me want to be a better man just so I can be more worthy of your love.", author: "Unknown" },
+  { quote: "Every love story is beautiful, but ours is my favorite.", author: "Unknown" },
+  { quote: "I fell in love with you because you loved me when I couldn't love myself.", author: "Unknown" },
+  { quote: "You are the finest, loveliest, tenderest, and most beautiful person I have ever known.", author: "F. Scott Fitzgerald" },
+  { quote: "I love you more than I have ever found a way to say to you.", author: "Ben Folds" },
+  { quote: "Being deeply loved by someone gives you strength, while loving someone deeply gives you courage.", author: "Lao Tzu" },
+];
+
+const MEMORIES = [
+  { icon: "📸", title: "The First Moment", backIcon: "💕", text: "The moment I saw you, Soh Soh, something in my world changed. Your smile made everything feel brighter." },
+  { icon: "🌙", title: "A Beautiful Night", backIcon: "✨", text: "Every quiet moment with you feels magical. Being by your side is my favorite place to be." },
+  { icon: "🎁", title: "Little Surprises", backIcon: "🎀", text: "The little things you do mean so much to me. You make ordinary days feel special." },
+  { icon: "☕", title: "Sweet Conversations", backIcon: "🍵", text: "Talking with you never gets old. You understand me in a way no one else ever has." },
+  { icon: "🎶", title: "Our Song", backIcon: "🎵", text: "Every song that reminds me of you becomes my favorite. You are the melody in my heart." },
+  { icon: "🌅", title: "Dreaming Together", backIcon: "🌄", text: "I love dreaming about our future together, Soh Soh. Every tomorrow feels beautiful with you in it." },
+];
+
+const REASONS = [
+  { icon: "😊", title: "Your Smile", text: "The way your smile lights up my whole world and makes everything better." },
+  { icon: "🤗", title: "Your Warmth", text: "Being close to you feels like home — safe, warm, and full of peace." },
+  { icon: "🧠", title: "Your Mind", text: "The way you think, your kindness, and the beautiful way you see the world." },
+  { icon: "💪", title: "Your Strength", text: "The incredible strength you show, even when things are difficult, inspires me." },
+  { icon: "🎭", title: "Your Laugh", text: "The sound of your laugh is my favorite melody in the whole world." },
+  { icon: "❤️", title: "Your Heart", text: "The kindness and love you show to everyone around you makes me love you more." },
+];
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
 
 export default function Home() {
+  const [loveCount, setLoveCount] = useState(0);
+  const [meterWidth, setMeterWidth] = useState(0);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [quoteVisible, setQuoteVisible] = useState(true);
+  const [flipped, setFlipped] = useState({});
+  const [roses, setRoses] = useState([]);
+  const [roseBursts, setRoseBursts] = useState([]);
+  const roseId = useRef(0);
+  const burstId = useRef(0);
+  const heartsContainerRef = useRef(null);
+  const rosesContainerRef = useRef(null);
+  const butterfliesContainerRef = useRef(null);
+  const particlesContainerRef = useRef(null);
+
+  // Love counter
+  useEffect(() => {
+    let count = 0;
+    const interval = setInterval(() => {
+      count += Math.floor(Math.random() * 100) + 50;
+      if (count >= 999999) {
+        setLoveCount("∞");
+        clearInterval(interval);
+      } else {
+        setLoveCount(count);
+      }
+    }, 50);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Floating elements
+  useEffect(() => {
+    const make = (container, className, items, sizeRange, durationRange, delayRange, life) => {
+      if (!container) return;
+      const el = document.createElement("div");
+      el.className = className;
+      el.innerHTML = items[Math.floor(Math.random() * items.length)];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = (Math.random() * sizeRange[0] + sizeRange[1]) + "px";
+      el.style.animationDuration = (Math.random() * durationRange[0] + durationRange[1]) + "s";
+      el.style.animationDelay = Math.random() * delayRange + "s";
+      container.appendChild(el);
+      setTimeout(() => el.remove(), life);
+    };
+
+    const heartInterval = setInterval(() => {
+      make(heartsContainerRef.current, "floating-heart", ["💕", "💖", "💗", "💝", "💘", "💞", "💓"], [20, 15], [3, 4], 2, 7000);
+    }, 1000);
+    const roseInterval = setInterval(() => {
+      make(rosesContainerRef.current, "floating-rose", ["🌹"], [20, 20], [4, 6], 3, 9000);
+    }, 3000);
+    const butterflyInterval = setInterval(() => {
+      make(butterfliesContainerRef.current, "floating-butterfly", ["🦋"], [15, 20], [4, 8], 4, 12000);
+    }, 5000);
+    const particleInterval = setInterval(() => {
+      make(particlesContainerRef.current, "floating-particle", ["✨", "⭐", "💫", "✨"], [10, 8], [4, 8], 2, 10000);
+    }, 2000);
+
+    return () => {
+      clearInterval(heartInterval);
+      clearInterval(roseInterval);
+      clearInterval(butterflyInterval);
+      clearInterval(particleInterval);
+    };
+  }, []);
+
+  // Mouse trail
+  useEffect(() => {
+    const trail = [];
+    const onMove = (e) => {
+      if (trail.length > 5) {
+        const old = trail.shift();
+        if (old && old.parentNode) old.remove();
+      }
+      const heart = document.createElement("div");
+      heart.className = "mouse-trail-heart";
+      heart.innerHTML = ["💕", "💖", "💗", "💝"][Math.floor(Math.random() * 4)];
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+      heart.style.fontSize = (Math.random() * 10 + 10) + "px";
+      heart.style.pointerEvents = "none";
+      heart.style.position = "fixed";
+      heart.style.zIndex = "1000";
+      document.body.appendChild(heart);
+      trail.push(heart);
+      setTimeout(() => { if (heart.parentNode) heart.remove(); }, 1000);
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+
+  // Scroll reveal
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+    elements.forEach((el, index) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(30px) scale(0.95)";
+      el.style.filter = "blur(5px)";
+      el.style.transition = `all 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${Math.min(index * 0.08, 0.6)}s`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0) scale(1)";
+          entry.target.style.filter = "blur(0px)";
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    elements.forEach((el) => observer.observe(el));
+
+    // reveal visible ones quickly
+    const t = setTimeout(() => {
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0) scale(1)";
+          el.style.filter = "blur(0px)";
+        }
+      });
+    }, 120);
+
+    return () => { clearTimeout(t); observer.disconnect(); };
+  }, []);
+
+  const fillLoveMeter = () => {
+    setMeterWidth(100);
+    // burst of hearts
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const container = heartsContainerRef.current;
+        if (!container) return;
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerHTML = ["💕", "💖", "💗", "💝", "💘", "💞", "💓"][Math.floor(Math.random() * 7)];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, i * 100);
+    }
+  };
+
+  const startLoveExplosion = () => {
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerHTML = ["💕", "💖", "💗", "💝", "💘", "💞", "💓"][Math.floor(Math.random() * 7)];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.top = "50%";
+        heart.style.fontSize = (Math.random() * 30 + 20) + "px";
+        heart.style.animationDuration = "2s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }, i * 50);
+    }
+  };
+
+  const showQuote = (nextIndex) => {
+    setQuoteVisible(false);
+    setTimeout(() => {
+      setQuoteIndex(nextIndex);
+      setQuoteVisible(true);
+    }, 250);
+  };
+
+  const nextQuote = () => showQuote((quoteIndex + 1) % LOVE_QUOTES.length);
+  const prevQuote = () => showQuote((quoteIndex - 1 + LOVE_QUOTES.length) % LOVE_QUOTES.length);
+  const randomQuote = () => showQuote(Math.floor(Math.random() * LOVE_QUOTES.length));
+
+  const toggleCard = (i) => setFlipped((prev) => ({ ...prev, [i]: !prev[i] }));
+
+  const plantRose = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const flower = ["🌹", "🌷", "🌸", "💐"][Math.floor(Math.random() * 4)];
+    const size = Math.random() * 20 + 20;
+    const id = ++roseId.current;
+    setRoses((prev) => [...prev, { id, x, y, flower, size }]);
+
+    // little heart bursts
+    for (let i = 0; i < 3; i++) {
+      const bid = ++burstId.current;
+      const bx = x + Math.random() * 40 - 20;
+      const by = y - 20 - Math.random() * 20;
+      setTimeout(() => {
+        setRoseBursts((prev) => [...prev, { id: bid, x: bx, y: by }]);
+        setTimeout(() => setRoseBursts((prev) => prev.filter((b) => b.id !== bid)), 1000);
+      }, i * 150);
+    }
+  };
+
+  const clearGarden = () => {
+    setRoses([]);
+    setRoseBursts([]);
+  };
+  const currentQuote = LOVE_QUOTES[quoteIndex];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <main className="min-h-screen overflow-x-hidden">
+      <div ref={heartsContainerRef} id="heartsContainer" />
+      <div ref={rosesContainerRef} id="rosesContainer" />
+      <div ref={butterfliesContainerRef} id="butterfliesContainer" />
+      <div ref={particlesContainerRef} id="particlesContainer" />
+
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white/10 backdrop-blur-lg shadow-xl z-50 border-b border-white/10">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex justify-between items-center">
+            <div className="font-dancing text-3xl luxury-text text-purple-200">💕 Soh Soh</div>
+            <div className="hidden md:flex space-x-6 text-sm lg:text-base">
+              <a href="#home" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Home</a>
+              <a href="#gallery" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Soh Soh</a>
+              <a href="#meter" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Love Meter</a>
+              <a href="#reasons" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Reasons</a>
+              <a href="#memories" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Memories</a>
+              <a href="#letter" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Love Letter</a>
+              <a href="#garden" className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">Rose Garden</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-28 pb-12 relative">
+        <div className="text-center max-w-5xl mx-auto">
+          <div className="mb-6">
+            <div className="heart-beat text-7xl md:text-8xl">💖</div>
+          </div>
+
+          <p className="text-lg md:text-2xl text-pink-100/90 mb-4 font-playfair tracking-wide">
+            For the most beautiful girl in my world
+          </p>
+
+          <h1 className="font-dancing text-6xl md:text-8xl mb-4 glow-text leading-tight">
+            Soh Soh, How Much I Love You
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-xl md:text-2xl text-white/85 mb-3 max-w-3xl mx-auto">
+            <span className="gold-accent">Every heartbeat of mine whispers your name.</span>
+          </p>
+          <p className="text-base md:text-lg text-white/75 mb-8 max-w-2xl mx-auto">
+            Ei Wai Lwin Htet <span className="text-pink-200">(my lovely Soh Soh)</span>
+          </p>
+
+          <div className="mb-10 flex flex-col lg:flex-row items-center justify-center gap-8">
+            <div className="photo-frame w-64 h-80 md:w-72 md:h-96 relative shrink-0 reveal-on-scroll">
+              <Image
+                src={FEATURED_PHOTO}
+                alt="Soh Soh"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 256px, 288px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-purple-900/45 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-0 right-0 text-center">
+                <span className="font-dancing text-2xl text-white drop-shadow-lg">My beautiful Soh Soh</span>
+              </div>
+            </div>
+
+            <div className="text-center lg:text-left">
+              <p className="text-2xl md:text-3xl text-white/90 mb-4">
+                <span className="gold-accent">If I could count all the ways...</span>
+              </p>
+              <div className="text-6xl md:text-8xl font-bold text-purple-300 love-counter" id="loveCounter">
+                {typeof loveCount === "number" ? loveCount.toLocaleString() : loveCount}
+              </div>
+              <p className="text-xl text-white/75 mt-2"><span className="gold-accent">reasons and counting...</span></p>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onClick={() => scrollToSection("meter")} className="modern-button text-white px-8 py-4 rounded-full font-semibold">
+              💓 Measure My Love
+            </button>
+            <button onClick={startLoveExplosion} className="modern-button text-white px-8 py-4 rounded-full font-semibold">
+              💝 Show Me The Love
+            </button>
+          </div>
+        </div>
+
+        <div className="enhanced-sparkle text-2xl" style={{ top: "20%", left: "10%", animationDelay: "0s" }}>✨</div>
+        <div className="enhanced-sparkle text-3xl" style={{ top: "60%", right: "15%", animationDelay: "0.5s" }}>⭐</div>
+        <div className="enhanced-sparkle text-2xl" style={{ bottom: "30%", left: "20%", animationDelay: "1s" }}>💫</div>
+        <div className="enhanced-sparkle text-2xl" style={{ top: "40%", right: "25%", animationDelay: "1.5s" }}>✨</div>
+      </section>
+      {/* Photo Gallery */}
+      <section id="gallery" className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-4 glow-text">
+            My Beautiful Soh Soh
+          </h2>
+          <p className="text-center text-white/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+            Every photo of you is a reminder of how lucky I am to love you. 🌸
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {PHOTOS.map((src, i) => (
+              <div key={src} className="photo-frame reveal-on-scroll relative aspect-[3/4]">
+                <Image
+                  src={src}
+                  alt={`Soh Soh photo ${i + 1}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/35 via-transparent to-transparent opacity-70" />
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center mt-10 font-dancing text-3xl text-pink-100/90">
+            You are beautiful in every single moment, Soh Soh. 💗
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Love Meter */}
+      <section id="meter" className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            The Love Meter
+          </h2>
+
+          <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
+            <div className="text-center mb-8">
+              <p className="text-xl text-white mb-6">How much do I love you, Soh Soh?</p>
+              <div className="relative h-12 bg-white/20 rounded-full overflow-hidden">
+                <div
+                  className="love-meter h-full rounded-full flex items-center justify-center text-white font-bold"
+                  style={{ width: `${meterWidth}%` }}
+                >
+                  {meterWidth > 0 && <span className="text-lg">Infinite</span>}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+              <div className="glass-card rounded-2xl p-6 reveal-on-scroll">
+                <div className="text-4xl mb-2">🌟</div>
+                <div className="text-2xl font-bold text-white">∞</div>
+                <p className="text-white/80">Stars in the sky</p>
+              </div>
+              <div className="glass-card rounded-2xl p-6 reveal-on-scroll">
+                <div className="text-4xl mb-2">🌊</div>
+                <div className="text-2xl font-bold text-white">∞</div>
+                <p className="text-white/80">Drops in the ocean</p>
+              </div>
+              <div className="glass-card rounded-2xl p-6 reveal-on-scroll">
+                <div className="text-4xl mb-2">⏰</div>
+                <div className="text-2xl font-bold text-white">∞</div>
+                <p className="text-white/80">Moments in time</p>
+              </div>
+            </div>
+
+            <div className="text-center mt-8">
+              <button onClick={fillLoveMeter} className="modern-button text-white px-6 py-3 rounded-full font-semibold">
+                Calculate My Love 💕
+              </button>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+      {/* Reasons */}
+      <section id="reasons" className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 gold-accent">
+            Why I Love You So Much, Soh Soh
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {REASONS.map((r) => (
+              <div key={r.title} className="reason-card reveal-on-scroll p-6 shadow-lg">
+                <div className="text-3xl mb-3">{r.icon}</div>
+                <h3 className="text-xl font-bold text-white mb-2">{r.title}</h3>
+                <p className="text-white/80">{r.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <div className="glass-card rounded-2xl p-8 max-w-2xl mx-auto shadow-lg reveal-on-scroll">
+              <p className="text-xl text-white italic">
+                "I love you not only for what you are, but for what I am when I am with you."
+              </p>
+              <p className="text-lg text-white/80 mt-4">- Elizabeth Barrett Browning</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Memories */}
+      <section id="memories" className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            Our Sweet Memories 💭
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MEMORIES.map((m, i) => {
+              const isFlipped = !!flipped[i];
+              return (
+                <button
+                  key={m.title}
+                  onClick={() => toggleCard(i)}
+                  className="memory-card glass-card rounded-2xl p-6 shadow-xl cursor-pointer transform transition-all duration-500 hover:scale-105 text-left reveal-on-scroll min-h-[220px]"
+                  aria-label={`Reveal memory: ${m.title}`}
+                >
+                  {!isFlipped ? (
+                    <div className="card-front">
+                      <div className="text-6xl mb-4">{m.icon}</div>
+                      <h3 className="text-xl font-bold text-white mb-2 luxury-text">{m.title}</h3>
+                      <p className="text-white/80">Click to reveal...</p>
+                    </div>
+                  ) : (
+                    <div className="card-back" style={{ animation: "cardFlip 0.6s ease-in-out" }}>
+                      <div className="text-4xl mb-4">{m.backIcon}</div>
+                      <p className="text-white/90 italic">"{m.text}"</p>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      {/* Quotes */}
+      <section id="quotes" className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            Love Quotes For You 💬
+          </h2>
+
+          <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
+            <div className="text-center">
+              <div
+                className="text-xl md:text-2xl text-white/90 italic mb-6 min-h-[120px] flex items-center justify-center transition-opacity duration-300"
+                style={{ opacity: quoteVisible ? 1 : 0 }}
+              >
+                "{currentQuote.quote}"
+              </div>
+              <div
+                className="text-lg gold-accent luxury-text transition-opacity duration-300"
+                style={{ opacity: quoteVisible ? 1 : 0 }}
+              >
+                - {currentQuote.author}
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-4 mt-8 flex-wrap">
+              <button onClick={prevQuote} className="modern-button text-white px-6 py-3 rounded-full font-semibold">
+                ← Previous
+              </button>
+              <button onClick={nextQuote} className="modern-button text-white px-6 py-3 rounded-full font-semibold">
+                Next →
+              </button>
+            </div>
+
+            <div className="text-center mt-6">
+              <button onClick={randomQuote} className="modern-button text-white px-6 py-3 rounded-full font-semibold">
+                🎲 Random Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rose Garden */}
+      <section id="garden" className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            A Rose Garden For Soh Soh 🌹
+          </h2>
+
+          <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
+            <div className="text-center mb-8">
+              <p className="text-xl text-white/80 mb-6">Click anywhere in the garden to plant a rose for Soh Soh! 🌸</p>
+              <div className="text-lg text-white mb-4">
+                Roses planted: <span className="gold-accent font-bold">{roses.length}</span>
+              </div>
+            </div>
+
+            <div
+              className="relative h-96 bg-gradient-to-b from-purple-900/20 to-pink-900/20 rounded-2xl overflow-hidden cursor-crosshair border-2 border-white/20"
+              onClick={plantRose}
+              role="button"
+              tabIndex={0}
+              aria-label="Plant a rose"
+              onKeyDown={(e) => { if (e.key === "Enter") { /* simple keyboard support */ } }}
+            >
+              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+              {roses.map((r) => (
+                <div
+                  key={r.id}
+                  className="planted-rose absolute pointer-events-none"
+                  style={{ left: r.x, top: r.y, fontSize: r.size, transform: "translate(-50%, -50%)" }}
+                >
+                  {r.flower}
+                </div>
+              ))}
+              {roseBursts.map((b) => (
+                <div
+                  key={b.id}
+                  className="absolute pointer-events-none"
+                  style={{ left: b.x, top: b.y, fontSize: 16, animation: "float-up 1s ease-out forwards" }}
+                >
+                  💕
+                </div>
+              ))}
+              {roses.length === 0 && (
+                <div className="absolute inset-0 flex items-center justify-center text-white/50 text-lg pointer-events-none">
+                  Tap or click to plant your first rose 🌹
+                </div>
+              )}
+            </div>
+
+            <div className="text-center mt-6">
+              <button onClick={clearGarden} className="modern-button text-white px-6 py-3 rounded-full font-semibold">
+                🌱 Plant Fresh Garden
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Love Letter */}
+      <section id="letter" className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            A Love Letter For Soh Soh 💌
+          </h2>
+
+          <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
+            <div className="text-center mb-8">
+              <div className="text-4xl mb-4">💕</div>
+              <p className="text-xl text-white/80 italic">Written with all my heart...</p>
+            </div>
+
+            <div className="space-y-6 text-white/90 leading-relaxed">
+              <p className="text-lg font-playfair">My Dearest Soh Soh,</p>
+
+              <p className="text-base md:text-lg">
+                From the moment you came into my life, everything started to feel more beautiful. Your smile lights up my world
+                like the softest sunshine after a long night, and your laugh is the sweetest melody I have ever known. You are
+                the peace my heart was looking for, and the happiness I never want to lose.
+              </p>
+
+              <p className="text-base md:text-lg">
+                Every day with you feels special. Your kindness, your strength, your gentle heart, and the way you see the world
+                inspire me more than you know. I find myself falling in love with you again and again — in every conversation,
+                every little moment, and every memory we share.
+              </p>
+
+              <p className="text-base md:text-lg">
+                Soh Soh, I promise to cherish you, support you, and love you with all that I am. You are my favorite person,
+                my sweetest thought, and my forever. Thank you for being you, and thank you for making my world so much brighter.
+              </p>
+
+              <p className="text-base md:text-lg">With all my love, now and forever,</p>
+
+              <p className="text-2xl md:text-3xl font-dancing text-purple-200">
+                Aung Pyae Sone 💖
+              </p>
+            </div>
+
+            <div className="text-center mt-8">
+              <div className="inline-block p-4 bg-white/10 rounded-full">
+                <div className="text-3xl animate-pulse">💕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Special Dates */}
+      <section className="py-12 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <div className="glass-card rounded-3xl p-8 md:p-10 violet-glow reveal-on-scroll">
+            <h2 className="font-dancing text-4xl md:text-5xl text-center mb-8 glow-text">Our Special Dates</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
+                <div className="text-3xl mb-2">🎂</div>
+                <p className="text-white/70 text-sm uppercase tracking-widest mb-2">Soh Soh&apos;s Birthday</p>
+                <p className="text-2xl font-semibold text-white">30 July 2002</p>
+                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Ei Wai Lwin Htet</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
+                <div className="text-3xl mb-2">🎉</div>
+                <p className="text-white/70 text-sm uppercase tracking-widest mb-2">My Birthday</p>
+                <p className="text-2xl font-semibold text-white">13 October 2002</p>
+                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Aung Pyae Sone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section id="timeline" className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="font-dancing text-5xl md:text-6xl text-center mb-12 love-gradient bg-clip-text text-transparent">
+            Our Love Story
+          </h2>
+
+          <div className="relative">
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-white/40"></div>
+
+            <div className="space-y-8">
+              <div className="timeline-dot pl-16 reveal-on-scroll">
+                <div className="glass-card rounded-2xl p-6 shadow-lg">
+                  <h3 className="text-xl font-bold text-white mb-2">The Day I Met You</h3>
+                  <p className="text-white/80">The day you came into my life, Soh Soh, my world became brighter, warmer, and more beautiful.</p>
+                </div>
+              </div>
+
+              <div className="timeline-dot pl-16 reveal-on-scroll">
+                <div className="glass-card rounded-2xl p-6 shadow-lg">
+                  <h3 className="text-xl font-bold text-white mb-2">Falling For You</h3>
+                  <p className="text-white/80">I didn&apos;t just fall in love with you — I fell in love with your smile, your heart, and everything that makes you Soh Soh.</p>
+                </div>
+              </div>
+
+              <div className="timeline-dot pl-16 reveal-on-scroll">
+                <div className="glass-card rounded-2xl p-6 shadow-lg">
+                  <h3 className="text-xl font-bold text-white mb-2">Every Day With You</h3>
+                  <p className="text-white/80">Every day my love for you grows deeper, stronger, and more infinite. You are my today, my tomorrow, and my forever.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final Declaration */}
+      <section className="py-20 px-4 infinite-love text-white">
+        <div className="container mx-auto text-center relative z-10">
+          <h2 className="font-dancing text-4xl md:text-6xl mb-8">
+            So How Much Do I Love You, Soh Soh?
+          </h2>
+          <div className="text-6xl md:text-8xl font-bold mb-8">
+            INFINITE 💕
+          </div>
+          <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-8 text-white/90">
+            I love you more than words can express, more than numbers can count, more than time can measure.
+            My love for you, Soh Soh, is as endless as the universe, as deep as the ocean, and as bright as the stars.
+          </p>
+          <div className="text-4xl md:text-6xl heart-beat">
+            💖 💗 💝 💘 💞 💓
+          </div>
+          <p className="mt-10 font-dancing text-3xl text-pink-100">Made with love, only for you.</p>
+        </div>
+      </section>
+
+      <footer className="py-8 text-center text-white/60 text-sm space-y-2">
+        <p>Made with 💜 by Aung Pyae Sone for Soh Soh (Ei Wai Lwin Htet)</p>
+        <p className="text-white/45">Her birthday: 30 July 2002 • My birthday: 13 October 2002</p>
+      </footer>
+    </main>
   );
 }
