@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import TypingText from "./components/TypingText";
 
 const PHOTOS = [
   "/photo/001.jpg",
@@ -387,8 +388,10 @@ export default function Home() {
             Soh Soh, How Much I Love You
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/85 mb-3 max-w-3xl mx-auto">
-            <span className="gold-accent">Every heartbeat of mine whispers your name.</span>
+          <p className="text-xl md:text-2xl text-white/85 mb-3 max-w-3xl mx-auto min-h-[2.2em]">
+            <span className="gold-accent">
+              <TypingText text="Every heartbeat of mine whispers your name..." speed={45} />
+            </span>
           </p>
           <p className="text-base md:text-lg text-white/75 mb-8 max-w-2xl mx-auto">
             Ei Wai Lwin Htet <span className="text-pink-200">(my lovely Soh Soh)</span>
@@ -789,22 +792,26 @@ export default function Home() {
       </section>
 
       {/* Final Declaration */}
-      <section className="py-20 px-4 infinite-love text-white">
-        <div className="container mx-auto text-center relative z-10">
-          <h2 className="font-dancing text-4xl md:text-6xl mb-8">
-            So How Much Do I Love You, Soh Soh?
-          </h2>
-          <div className="text-6xl md:text-8xl font-bold mb-8">
-            INFINITE 💕
+      <section className="py-14 md:py-20 px-4 text-white">
+        <div className="container mx-auto text-center relative z-10 max-w-4xl">
+          <div className="glass-card rounded-3xl p-8 md:p-12 reveal-on-scroll">
+            <h2 className="font-dancing text-4xl md:text-6xl mb-8">
+              So How Much Do I Love You, Soh Soh?
+            </h2>
+            <div className="text-6xl md:text-8xl font-bold mb-8 glow-text">
+              INFINITE 💕
+            </div>
+            <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-8 text-white/90">
+              I love you more than words can express, more than numbers can count, more than time can measure.
+              My love for you, Soh Soh, is as endless as the universe, as deep as the ocean, and as bright as the stars.
+            </p>
+            <div className="text-4xl md:text-6xl heart-beat">
+              💖 💗 💝 💘 💞 💓
+            </div>
+            <p className="mt-10 font-dancing text-3xl text-pink-100">
+              <TypingText text="Made with love, only for you." speed={60} />
+            </p>
           </div>
-          <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-8 text-white/90">
-            I love you more than words can express, more than numbers can count, more than time can measure.
-            My love for you, Soh Soh, is as endless as the universe, as deep as the ocean, and as bright as the stars.
-          </p>
-          <div className="text-4xl md:text-6xl heart-beat">
-            💖 💗 💝 💘 💞 💓
-          </div>
-          <p className="mt-10 font-dancing text-3xl text-pink-100">Made with love, only for you.</p>
         </div>
       </section>
 

@@ -20,11 +20,7 @@ html {
 body {
   font-family: var(--font-poppins), "Poppins", sans-serif;
   color: var(--foreground);
-  background:
-    radial-gradient(ellipse at top, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at bottom, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-    linear-gradient(135deg, #1a0b2e 0%, #2d1b69 50%, #4c1d95 100%);
-  background-attachment: fixed;
+  background: #1a102f;
   min-height: 100vh;
   padding-bottom: env(safe-area-inset-bottom);
 }
