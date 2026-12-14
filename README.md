@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+<div align="center">
 
-## Getting Started
+<img src="./public/heart-animation.svg" alt="Love heart animation" width="180" />
 
-First, run the development server:
+# Soh Soh 💕
+
+### A little love page made with all my heart
+
+For **Ei Wai Lwin Htet** (nickname: **Soh Soh**)  
+Made by **Aung Pyae Sone**
+
+<br/>
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0F172A?style=for-the-badge&logo=tailwindcss)
+![PWA](https://img.shields.io/badge/PWA-Installable-8B5CF6?style=for-the-badge&logo=pwa&logoColor=white)
+![Mobile](https://img.shields.io/badge/Mobile-Responsive-EC4899?style=for-the-badge)
+
+</div>
+
+---
+
+## ✨ About
+
+**Soh Soh** is a personal, romantic web page created as a sweet digital gift.  
+It combines a beautiful purple love-themed design, photo memories, interactive animations, and a mobile-friendly PWA experience.
+
+> *"Every heartbeat of mine whispers your name."* 💖
+
+## 💜 Features
+
+- 💖 **Personalized love page** for Soh Soh (Ei Wai Lwin Htet)
+- 📸 **Photo gallery** using real memories/photos
+- 💓 **Love Meter** interactive animation
+- 🌹 **Virtual Rose Garden** (tap/click to plant roses)
+- 💌 **Love letter** and sweet memory cards
+- 💬 **Love quotes** carousel
+- 📱 **Mobile responsive design** (mobile menu + touch-friendly layout)
+- 📲 **PWA install support** (manifest, icons, service worker)
+- ✨ Floating hearts, sparkles, and smooth animations
+
+## 🎂 Special Dates
+
+| Person | Name | Birthday |
+|---|---|---|
+| Her 💗 | Ei Wai Lwin Htet (**Soh Soh**) | 30 July 2002 |
+| Me 💙 | Aung Pyae Sone | 13 October 2002 |
+
+## 🛠️ Tech Stack
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **Tailwind CSS 4**
+- **PWA** (Web Manifest + Service Worker)
+
+## 🚀 Getting Started
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3) Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📲 Install as App (PWA)
 
-To learn more about Next.js, take a look at the following resources:
+- **Android / Chrome / Edge:** Open the site and tap the **Install App** button (or browser install prompt).
+- **iPhone / iPad (Safari):** Tap **Share** → **Add to Home Screen**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Note: PWA install availability depends on browser support and HTTPS hosting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```text
+app/
+  layout.js        # App layout + metadata
+  page.js          # Main love page (UI + interactions)
+  globals.css      # Styles and animations
+  manifest.js      # PWA manifest
+public/
+  photo/           # Photo gallery images
+  icons/           # PWA icons
+  sw.js            # Service worker
+  heart-animation.svg
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 💌 Personal Note
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was made with love for **Soh Soh**.  
+Every section, color, and word is a small reminder of how special she is.
+
+---
+
+<div align="center">
+
+Made with 💜 by **Aung Pyae Sone** for **Soh Soh**
+
+</div>
