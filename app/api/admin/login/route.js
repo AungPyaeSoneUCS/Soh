@@ -12,14 +12,14 @@ export async function POST(request) {
       return NextResponse.json({ ok: false, error: "Email and password are required" }, { status: 400 });
     }
 
-    if (!verifyAdminLogin(email, password)) {
+    if (!(await verifyAdminLogin(email, password))) {
       return NextResponse.json({ ok: false, error: "Invalid email or password" }, { status: 401 });
     }
 
     let token = createSignedSessionToken();
     try {
-      // optional DB session (works when SQLite is available)
-      token = createSession() || token;
+      // optional DB session (works when SQLite/Supabase is available)
+      token = (await createSession()) || token;
     } catch {
       // fallback to signed token only
     }

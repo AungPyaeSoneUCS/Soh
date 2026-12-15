@@ -12,7 +12,7 @@ const ALLOWED_KEYS = [
 
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
-  const settings = getSettings();
+  const settings = await getSettings();
   return NextResponse.json({ ok: true, settings });
 }
 
@@ -22,9 +22,9 @@ export async function POST(request) {
     const body = await request.json();
     const updates = body?.settings || {};
     for (const [k, v] of Object.entries(updates)) {
-      if (ALLOWED_KEYS.includes(k)) setSetting(k, String(v));
+      if (ALLOWED_KEYS.includes(k)) await setSetting(k, String(v));
     }
-    return NextResponse.json({ ok: true, settings: getSettings() });
+    return NextResponse.json({ ok: true, settings: await getSettings() });
   } catch (e) {
     return NextResponse.json({ ok: false, error: "Cannot save on this deployment. SQLite storage is not persistent on Vercel. Use a hosted DB (Vercel Postgres / Turso / Supabase) for persistent admin changes." }, { status: 500 });
   }

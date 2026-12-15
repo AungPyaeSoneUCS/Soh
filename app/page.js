@@ -6,8 +6,8 @@ export const instant = false;
 
 export default async function Home() {
   await connection();
-  const settings = getSettings();
-  const pages = getVisiblePages();
-  const photos = getPhotos({ includeHidden: false });
+  const settings = await getSettings();
+  const pages = await getVisiblePages();
+  const photos = await getPhotos({ includeHidden: false });
   return <HomeClient settings={settings} pages={pages} photos={photos} />;
 }

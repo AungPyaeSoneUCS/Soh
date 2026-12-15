@@ -6,8 +6,8 @@ export async function GET(request) {
   if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category") || null;
-  const photos = getPhotos({ includeHidden: true, category: category || null });
-  const categories = getPhotoCategories(true);
+  const photos = await getPhotos({ includeHidden: true, category: category || null });
+  const categories = await getPhotoCategories(true);
   return NextResponse.json({ ok: true, photos, categories });
 }
 
@@ -18,21 +18,21 @@ export async function POST(request) {
   const action = body?.action;
 
   if (action === "add") {
-    const photo = addPhoto(body.photo || {});
+    const photo = await addPhoto(body.photo || {});
     return NextResponse.json({ ok: true, photo });
   }
   if (action === "update") {
-    const photo = updatePhoto(Number(body.id), body.fields || {});
+    const photo = await updatePhoto(Number(body.id), body.fields || {});
     return NextResponse.json({ ok: true, photo });
   }
   if (action === "delete") {
-    deletePhoto(Number(body.id));
+    await deletePhoto(Number(body.id));
     return NextResponse.json({ ok: true });
   }
   if (action === "bulk") {
     const items = Array.isArray(body.items) ? body.items : [];
-    for (const item of items) updatePhoto(Number(item.id), item.fields || {});
-    return NextResponse.json({ ok: true, photos: getPhotos({ includeHidden: true }) });
+    for (const item of items) await updatePhoto(Number(item.id), item.fields || {});
+    return NextResponse.json({ ok: true, photos: await getPhotos({ includeHidden: true }) });
   }
 
   return NextResponse.json({ ok: false, error: "Unknown action" }, { status: 400 });
