@@ -54,6 +54,7 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
   const [isInstalled, setIsInstalled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [photoCategory, setPhotoCategory] = useState("all");
+  const [navOffset, setNavOffset] = useState(0);
 
   const siteName = settings.siteName || "Soh Soh";
   const heroTitle = settings.heroTitle || "Soh Soh, How Much I Love You";
@@ -98,6 +99,12 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
   const visiblePages = ((pages && pages.length) ? pages : [{slug:"home",visible:1,sort_order:0,title:"Home"},{slug:"gallery",visible:1,sort_order:1,title:"Photos"},{slug:"meter",visible:1,sort_order:2,title:"Love Meter"},{slug:"reasons",visible:1,sort_order:3,title:"Reasons"},{slug:"memories",visible:1,sort_order:4,title:"Memories"},{slug:"quotes",visible:1,sort_order:5,title:"Quotes"},{slug:"garden",visible:1,sort_order:6,title:"Garden"},{slug:"letter",visible:1,sort_order:7,title:"Letter"},{slug:"dates",visible:1,sort_order:8,title:"Dates"},{slug:"timeline",visible:1,sort_order:9,title:"Story"}]).filter((p)=>Number(p.visible)===1).sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0));
   const show = (slug) => !singleSection ? visiblePages.some((p)=>p.slug===slug) : singleSection===slug;
   const navPages = visiblePages;
+  const navWindow = navPages.length <= 6 ? navPages : Array.from({ length: 6 }, (_, i) => navPages[(navOffset + i) % navPages.length]);
+  useEffect(() => {
+    if (navPages.length <= 6) return;
+    const t = setInterval(() => setNavOffset((o) => (o + 1) % navPages.length), 2000);
+    return () => clearInterval(t);
+  }, [navPages.length]);
   const roseId = useRef(0);
   const burstId = useRef(0);
   const heartsContainerRef = useRef(null);
@@ -341,12 +348,12 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
           <div className="flex items-center justify-between gap-4">
             <a href="/" className="font-dancing text-2xl sm:text-3xl luxury-text text-purple-200 leading-none shrink-0">💕 {siteName}</a>
 
-            <div className="hidden xl:flex flex-1 items-center justify-center gap-5 text-sm 2xl:text-base min-w-0">
-              {navPages.map((p) => (
+            <div className="hidden xl:flex flex-1 items-center justify-center gap-6 text-sm 2xl:text-base min-w-0 overflow-hidden">
+              {navWindow.map((p, idx) => (
                 <a
-                  key={p.slug}
+                  key={`${p.slug}-${idx}-${navOffset}`}
                   href={singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug)}
-                  className="luxury-text text-white/85 hover:text-pink-200 transition-colors duration-200 whitespace-nowrap"
+                  className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-500 whitespace-nowrap"
                 >
                   {p.title}
                 </a>
