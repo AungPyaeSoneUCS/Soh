@@ -1,0 +1,26 @@
+import { NextResponse } from "next/server";
+import { isAdmin } from "@/lib/auth";
+import { getSettings, setSetting } from "@/lib/db";
+
+const ALLOWED_KEYS = [
+  "siteName","heroTitle","heroSubtitle","heroTyping","heroNameLine","heroNickname",
+  "loveLetterTitle","loveLetterGreeting","loveLetterBody","loveLetterSign",
+  "footerText","footerDates","themeColor","bgColor","fontStyle","adminPassword",
+  "finalTitle","finalText"
+];
+
+export async function GET() {
+  if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  const settings = getSettings();
+  return NextResponse.json({ ok: true, settings });
+}
+
+export async function POST(request) {
+  if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  const body = await request.json();
+  const updates = body?.settings || {};
+  for (const [k, v] of Object.entries(updates)) {
+    if (ALLOWED_KEYS.includes(k)) setSetting(k, String(v));
+  }
+  return NextResponse.json({ ok: true, settings: getSettings() });
+}

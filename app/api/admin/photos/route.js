@@ -1,0 +1,38 @@
+import { NextResponse } from "next/server";
+import { isAdmin } from "@/lib/auth";
+import { addPhoto, deletePhoto, getPhotoCategories, getPhotos, updatePhoto } from "@/lib/db";
+
+export async function GET(request) {
+  if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  const { searchParams } = new URL(request.url);
+  const category = searchParams.get("category") || null;
+  const photos = getPhotos({ includeHidden: true, category: category || null });
+  const categories = getPhotoCategories(true);
+  return NextResponse.json({ ok: true, photos, categories });
+}
+
+export async function POST(request) {
+  if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  const body = await request.json();
+  const action = body?.action;
+
+  if (action === "add") {
+    const photo = addPhoto(body.photo || {});
+    return NextResponse.json({ ok: true, photo });
+  }
+  if (action === "update") {
+    const photo = updatePhoto(Number(body.id), body.fields || {});
+    return NextResponse.json({ ok: true, photo });
+  }
+  if (action === "delete") {
+    deletePhoto(Number(body.id));
+    return NextResponse.json({ ok: true });
+  }
+  if (action === "bulk") {
+    const items = Array.isArray(body.items) ? body.items : [];
+    for (const item of items) updatePhoto(Number(item.id), item.fields || {});
+    return NextResponse.json({ ok: true, photos: getPhotos({ includeHidden: true }) });
+  }
+
+  return NextResponse.json({ ok: false, error: "Unknown action" }, { status: 400 });
+}
