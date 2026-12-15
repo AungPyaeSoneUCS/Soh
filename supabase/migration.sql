@@ -1,6 +1,4 @@
--- Run this in Supabase SQL Editor
-
-create table if not exists settings (
+﻿create table if not exists settings (
   key text primary key,
   value text not null
 );
@@ -26,7 +24,6 @@ create table if not exists sessions (
   token text primary key,
   created_at timestamptz not null default now()
 );
-
 insert into settings (key, value) values
   ('siteName','Soh Soh'),
   ('heroTitle','Soh Soh, How Much I Love You'),
@@ -53,7 +50,6 @@ Soh Soh, I promise to cherish you, support you, and love you with all that I am.
   ('finalTitle','So How Much Do I Love You, Soh Soh?'),
   ('finalText','I love you more than words can express, more than numbers can count, more than time can measure. My love for you, Soh Soh, is as endless as the universe, as deep as the ocean, and as bright as the stars.')
 on conflict (key) do nothing;
-
 insert into pages (slug, title, visible, sort_order) values
   ('home','Home',1,0),
   ('gallery','Photos',1,1),
@@ -66,7 +62,6 @@ insert into pages (slug, title, visible, sort_order) values
   ('dates','Special Dates',1,8),
   ('timeline','Our Story',1,9)
 on conflict (slug) do nothing;
-
 insert into photos (src, category, caption, visible, sort_order) values
   ('/photo/001.jpg','featured','Soh Soh',1,0),
   ('/photo/002.jpg','memories','Beautiful moment',1,1),
