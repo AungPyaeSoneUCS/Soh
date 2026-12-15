@@ -9,6 +9,7 @@ export async function GET() {
 
 export async function POST(request) {
   if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  try {
   const body = await request.json();
   const action = body?.action;
 
@@ -34,4 +35,7 @@ export async function POST(request) {
     });
   }
   return NextResponse.json({ ok: true, pages: getPages() });
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: "Cannot save on this deployment. SQLite storage is not persistent on Vercel. Use a hosted DB for persistent admin changes." }, { status: 500 });
+  }
 }

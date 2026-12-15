@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { addPhoto, deletePhoto, getPhotoCategories, getPhotos, updatePhoto } from "@/lib/db";
 
@@ -13,6 +13,7 @@ export async function GET(request) {
 
 export async function POST(request) {
   if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  try {
   const body = await request.json();
   const action = body?.action;
 
@@ -35,4 +36,8 @@ export async function POST(request) {
   }
 
   return NextResponse.json({ ok: false, error: "Unknown action" }, { status: 400 });
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: "Cannot save on this deployment. SQLite storage is not persistent on Vercel. Use a hosted DB for persistent admin changes." }, { status: 500 });
+  }
 }
+

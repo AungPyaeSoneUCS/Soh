@@ -18,10 +18,14 @@ export async function GET() {
 
 export async function POST(request) {
   if (!(await isAdmin())) return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
-  const body = await request.json();
-  const updates = body?.settings || {};
-  for (const [k, v] of Object.entries(updates)) {
-    if (ALLOWED_KEYS.includes(k)) setSetting(k, String(v));
+  try {
+    const body = await request.json();
+    const updates = body?.settings || {};
+    for (const [k, v] of Object.entries(updates)) {
+      if (ALLOWED_KEYS.includes(k)) setSetting(k, String(v));
+    }
+    return NextResponse.json({ ok: true, settings: getSettings() });
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: "Cannot save on this deployment. SQLite storage is not persistent on Vercel. Use a hosted DB (Vercel Postgres / Turso / Supabase) for persistent admin changes." }, { status: 500 });
   }
-  return NextResponse.json({ ok: true, settings: getSettings() });
 }
