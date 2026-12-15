@@ -360,11 +360,7 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
               ))}
             </div>
 
-            <div className="hidden xl:flex items-center gap-3 shrink-0">
-              {installPrompt && !isInstalled && (
-                <button onClick={handleInstall} className="modern-button text-white px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap">Install App</button>
-              )}
-            </div>
+            <div className="hidden xl:block shrink-0 w-[40px]" />
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
@@ -384,17 +380,6 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
                   return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center whitespace-nowrap">{p.title}</a>;
                 })}
               </div>
-              {installPrompt && !isInstalled && (
-                <button
-                  onClick={() => { handleInstall(); setMenuOpen(false); }}
-                  className="modern-button text-white w-full mt-3 px-4 py-3 rounded-xl font-semibold"
-                >
-                  📲 Install Soh Soh App
-                </button>
-              )}
-              {isInstalled && (
-                <p className="text-center text-pink-100/80 text-sm mt-3">💜 App installed</p>
-              )}
             </div>
           )}
         </div>
@@ -856,6 +841,20 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
           </div>
         </div>
       </section>
+
+      {installPrompt && !isInstalled && (
+        <button
+          onClick={handleInstall}
+          aria-label="Install app"
+          title="Install Soh Soh App"
+          className="fixed bottom-5 right-5 z-[60] h-14 w-14 rounded-full bg-pink-500 hover:bg-pink-400 text-white shadow-2xl shadow-pink-900/40 border border-white/30 flex items-center justify-center text-2xl transition-transform hover:scale-105 active:scale-95"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7">
+            <path d="M12 3a1 1 0 011 1v9.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L11 13.586V4a1 1 0 011-1z" />
+            <path d="M5 17a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a1 1 0 011-1z" />
+          </svg>
+        </button>
+      )}
 
       <footer className="py-8 text-center text-white/80 text-sm space-y-2">
         <p>{footerText}</p>
