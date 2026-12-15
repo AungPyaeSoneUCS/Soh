@@ -4,10 +4,16 @@ import { getSettings, setSetting } from "@/lib/db";
 
 const ALLOWED_KEYS = [
   "siteName","heroTitle","heroSubtitle","heroTyping","heroNameLine","heroNickname",
+  "galleryTitle","gallerySubtitle","galleryFooter",
+  "meterTitle","meterQuestion",
+  "reasonsTitle","memoriesTitle","memoriesSubtitle","quotesTitle",
+  "gardenTitle","gardenSubtitle",
   "loveLetterTitle","loveLetterGreeting","loveLetterBody","loveLetterSign",
+  "datesTitle","herBirthdayLabel","herBirthdayText","myBirthdayLabel","myBirthdayText",
+  "timelineTitle","timelineSubtitle",
+  "finalTitle","finalText",
   "footerText","footerDates","themeColor","bgColor","fontStyle",
-  "adminEmail","adminPassword","adminPassword2",
-  "finalTitle","finalText"
+  "adminEmail","adminPassword","adminPassword2"
 ];
 
 export async function GET() {

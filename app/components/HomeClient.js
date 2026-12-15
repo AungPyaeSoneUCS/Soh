@@ -61,6 +61,24 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
   const heroTyping = settings.heroTyping || "Every heartbeat of mine whispers your name...";
   const heroNameLine = settings.heroNameLine || "Ei Wai Lwin Htet";
   const heroNickname = settings.heroNickname || "my lovely Soh Soh";
+  const galleryTitle = settings.galleryTitle || `My Beautiful ${siteName}`;
+  const gallerySubtitle = settings.gallerySubtitle || "Every photo of you is a reminder of how lucky I am to love you. 🌸";
+  const galleryFooter = settings.galleryFooter || `You are beautiful in every single moment, ${siteName}. 💗`;
+  const meterTitle = settings.meterTitle || "The Love Meter";
+  const meterQuestion = settings.meterQuestion || `How much do I love you, ${siteName}?`;
+  const reasonsTitle = settings.reasonsTitle || `Why I Love You So Much, ${siteName}`;
+  const memoriesTitle = settings.memoriesTitle || "Our Beautiful Memories";
+  const memoriesSubtitle = settings.memoriesSubtitle || "Every moment with you becomes a memory I treasure forever. 💕";
+  const quotesTitle = settings.quotesTitle || "Love Quotes For You 💬";
+  const gardenTitle = settings.gardenTitle || `A Rose Garden For ${siteName} 🌹`;
+  const gardenSubtitle = settings.gardenSubtitle || `Click anywhere to plant a rose for my beautiful ${siteName}...`;
+  const datesTitle = settings.datesTitle || "Our Special Dates";
+  const herBirthdayLabel = settings.herBirthdayLabel || `${siteName}'s Birthday`;
+  const herBirthdayText = settings.herBirthdayText || "July 30, 2002";
+  const myBirthdayLabel = settings.myBirthdayLabel || "My Birthday";
+  const myBirthdayText = settings.myBirthdayText || "October 13, 2002";
+  const timelineTitle = settings.timelineTitle || "Our Story 💕";
+  const timelineSubtitle = settings.timelineSubtitle || "Every chapter of us is my favorite.";
   const finalTitle = settings.finalTitle || "{finalTitle}";
   const finalText = settings.finalText || "I love you more than words can express, more than numbers can count, more than time can measure. My love for you, Soh Soh, is as endless as the universe, as deep as the ocean, and as bright as the stars.";
   const letterTitle = settings.loveLetterTitle || "{letterTitle}";
@@ -326,7 +344,6 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
               {navPages.map((p) => (
                 <a key={p.slug} href={singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug)} className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">{p.title}</a>
               ))}
-              <a href="/admin" className="luxury-text text-white/60 hover:text-pink-200 transition-all duration-300">Admin</a>
               {installPrompt && !isInstalled && (
                 <button onClick={handleInstall} className="modern-button text-white px-4 py-2 rounded-full text-sm font-semibold">Install App</button>
               )}
@@ -348,7 +365,6 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
                   const href = singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug);
                   return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center">{p.title}</a>;
                 })}
-                <a href="/admin" onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center">Admin</a>
               </div>
               {installPrompt && !isInstalled && (
                 <button
@@ -442,10 +458,10 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="gallery" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-4 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            My Beautiful {siteName}
+            {galleryTitle}
           </h2>
           <p className="text-center text-white/90 text-base sm:text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium">
-            Every photo of you is a reminder of how lucky I am to love you. 🌸
+            {gallerySubtitle}
           </p>
 
           <div className="flex flex-wrap gap-2 justify-center mb-8">
@@ -464,7 +480,7 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
           </div>
 
           <p className="text-center mt-10 font-dancing text-3xl text-pink-100/90">
-            You are beautiful in every single moment, {siteName}. 💗
+            {galleryFooter}
           </p>
         </div>
       </section>
@@ -476,12 +492,12 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="meter" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            The Love Meter
+            {meterTitle}
           </h2>
 
           <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
             <div className="text-center mb-8">
-              <p className="text-xl text-white mb-6">How much do I love you, {siteName}?</p>
+              <p className="text-xl text-white mb-6">{meterQuestion}</p>
               <div className="relative h-12 bg-white/20 rounded-full overflow-hidden">
                 <div
                   className="love-meter h-full rounded-full flex items-center justify-center text-white font-bold"
@@ -525,7 +541,7 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="reasons" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            Why I Love You So Much, {siteName}
+            {reasonsTitle}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -556,8 +572,9 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="memories" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            Our Sweet Memories 💭
+            {memoriesTitle}
           </h2>
+          <p className="text-center text-white/85 text-base sm:text-lg mb-8 -mt-6 max-w-2xl mx-auto">{memoriesSubtitle}</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {MEMORIES.map((m, i) => {
@@ -594,7 +611,7 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="quotes" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            Love Quotes For You 💬
+            {quotesTitle}
           </h2>
 
           <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
@@ -638,12 +655,12 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section id="garden" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            A Rose Garden For {siteName} 🌹
+            {gardenTitle}
           </h2>
 
           <div className="glass-card rounded-3xl shadow-2xl p-8 md:p-12 violet-glow reveal-on-scroll">
             <div className="text-center mb-8">
-              <p className="text-xl text-white/80 mb-6">Click anywhere in the garden to plant a rose for {siteName}! 🌸</p>
+              <p className="text-xl text-white/80 mb-6">{gardenSubtitle}</p>
               <div className="text-lg text-white mb-4">
                 Roses planted: <span className="gold-accent font-bold">{roses.length}</span>
               </div>
@@ -738,19 +755,19 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       <section className="py-12 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="glass-card rounded-3xl p-8 md:p-10 violet-glow reveal-on-scroll">
-            <h2 className="font-dancing font-bold text-3xl sm:text-4xl md:text-5xl text-center mb-8 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">Our Special Dates</h2>
+            <h2 className="font-dancing font-bold text-3xl sm:text-4xl md:text-5xl text-center mb-8 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">{datesTitle}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
               <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
                 <div className="text-3xl mb-2">🎂</div>
-                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">Soh Soh&apos;s Birthday</p>
-                <p className="text-2xl font-semibold text-white">30 July 2002</p>
-                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Ei Wai Lwin Htet</p>
+                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">{herBirthdayLabel}</p>
+                <p className="text-2xl font-semibold text-white">{herBirthdayText}</p>
+                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">{heroNameLine}</p>
               </div>
               <div className="rounded-2xl bg-white/10 border border-white/15 p-6">
                 <div className="text-3xl mb-2">🎉</div>
-                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">My Birthday</p>
-                <p className="text-2xl font-semibold text-white">13 October 2002</p>
-                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">Aung Pyae Sone</p>
+                <p className="text-white/85 text-sm uppercase tracking-widest mb-2 font-semibold">{myBirthdayLabel}</p>
+                <p className="text-2xl font-semibold text-white">{myBirthdayText}</p>
+                <p className="text-pink-100/80 mt-2 font-dancing text-2xl">{letterSign}</p>
               </div>
             </div>
           </div>
@@ -763,9 +780,10 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       {show("timeline") && (
       <section id="timeline" className="py-14 md:py-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-10 md:mb-12 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
-            Our Love Story
+          <h2 className="font-dancing font-bold text-4xl sm:text-5xl md:text-6xl text-center mb-4 text-white glow-text drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]">
+            {timelineTitle}
           </h2>
+          <p className="text-center text-white/80 mb-10">{timelineSubtitle}</p>
 
           <div className="relative">
             <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-white/40"></div>
@@ -822,8 +840,8 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
       </section>
 
       <footer className="py-8 text-center text-white/80 text-sm space-y-2">
-        <p>Made with 💜 by Aung Pyae Sone for Soh Soh (Ei Wai Lwin Htet)</p>
-        <p className="text-white/65">Her birthday: 30 July 2002 • My birthday: 13 October 2002</p>
+        <p>{footerText}</p>
+        <p className="text-white/65">{footerDates}</p>
       </footer>
     </main>
   );
