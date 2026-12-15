@@ -7,6 +7,7 @@ const TABS = ["Settings", "Pages", "Photos"];
 export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [email, setEmail] = useState("aungpyaesone.sohsoh@gmail.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [tab, setTab] = useState("Settings");
@@ -43,7 +44,7 @@ export default function AdminPage() {
   async function login(e) {
     e.preventDefault();
     setError("");
-    const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
+    const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
     const data = await res.json();
     if (!res.ok || !data.ok) { setError(data.error || "Login failed"); return; }
     setPassword("");
@@ -141,7 +142,8 @@ export default function AdminPage() {
       <div className="min-h-screen bg-[#140b24] text-white flex items-center justify-center px-4">
         <form onSubmit={login} className="w-full max-w-md bg-white/8 border border-white/15 rounded-2xl p-6 space-y-4">
           <h1 className="text-3xl font-bold">Admin Login</h1>
-          <p className="text-white/70 text-sm">Enter admin password to manage the Soh Soh site.</p>
+          <p className="text-white/70 text-sm">Login to manage the Soh Soh site.</p>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 outline-none" placeholder="Admin email" />
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 outline-none" placeholder="Password" />
           {error && <p className="text-red-300 text-sm">{error}</p>}
           <button className="w-full rounded-xl bg-purple-600 hover:bg-purple-500 px-4 py-3 font-semibold">Login</button>
@@ -180,7 +182,8 @@ export default function AdminPage() {
                 ["siteName","Site Name"],["heroTitle","Hero Title"],["heroSubtitle","Hero Subtitle"],["heroTyping","Hero Typing Text"],
                 ["heroNameLine","Real Name Line"],["heroNickname","Nickname Line"],["finalTitle","Final Title"],["loveLetterTitle","Letter Title"],
                 ["loveLetterGreeting","Letter Greeting"],["loveLetterSign","Letter Signature"],["footerText","Footer Text"],["footerDates","Footer Dates"],
-                ["themeColor","Theme Color"],["bgColor","Background Color"],["fontStyle","Font Style (romantic/modern)"],["adminPassword","Admin Password"]
+                ["themeColor","Theme Color"],["bgColor","Background Color"],["fontStyle","Font Style (romantic/modern)"],
+                ["adminEmail","Admin Email"],["adminPassword","Admin Password 1"],["adminPassword2","Admin Password 2"]
               ].map(([key,label]) => (
                 <label key={key} className="block">
                   <span className="text-sm text-white/80 mb-1 block">{label}</span>

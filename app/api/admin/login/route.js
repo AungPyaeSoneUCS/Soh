@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
-import { createSession, verifyAdminPassword } from "@/lib/db";
+import { createSession, verifyAdminLogin } from "@/lib/db";
 import { SESSION_COOKIE } from "@/lib/auth";
 
 export async function POST(request) {
   try {
     const body = await request.json();
+    const email = String(body.email || "");
     const password = String(body.password || "");
-    if (!verifyAdminPassword(password)) {
-      return NextResponse.json({ ok: false, error: "Invalid password" }, { status: 401 });
+    if (!verifyAdminLogin(email, password)) {
+      return NextResponse.json({ ok: false, error: "Invalid email or password" }, { status: 401 });
     }
     const token = createSession();
     const res = NextResponse.json({ ok: true });

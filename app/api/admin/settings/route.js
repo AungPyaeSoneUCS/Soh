@@ -5,7 +5,8 @@ import { getSettings, setSetting } from "@/lib/db";
 const ALLOWED_KEYS = [
   "siteName","heroTitle","heroSubtitle","heroTyping","heroNameLine","heroNickname",
   "loveLetterTitle","loveLetterGreeting","loveLetterBody","loveLetterSign",
-  "footerText","footerDates","themeColor","bgColor","fontStyle","adminPassword",
+  "footerText","footerDates","themeColor","bgColor","fontStyle",
+  "adminEmail","adminPassword","adminPassword2",
   "finalTitle","finalText"
 ];
 
