@@ -337,20 +337,31 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white/10 backdrop-blur-lg shadow-xl z-50 border-b border-white/10">
-        <div className="container mx-auto px-4 py-3 md:py-4">
-          <div className="flex justify-between items-center gap-3">
-            <a href="/" className="font-dancing text-2xl sm:text-3xl luxury-text text-purple-200 leading-none">💕 {siteName}</a>
-            <div className="hidden md:flex items-center space-x-5 text-sm lg:text-base">
+        <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
+          <div className="flex items-center justify-between gap-4">
+            <a href="/" className="font-dancing text-2xl sm:text-3xl luxury-text text-purple-200 leading-none shrink-0">💕 {siteName}</a>
+
+            <div className="hidden xl:flex flex-1 items-center justify-center gap-5 text-sm 2xl:text-base min-w-0">
               {navPages.map((p) => (
-                <a key={p.slug} href={singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug)} className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-300">{p.title}</a>
+                <a
+                  key={p.slug}
+                  href={singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug)}
+                  className="luxury-text text-white/85 hover:text-pink-200 transition-colors duration-200 whitespace-nowrap"
+                >
+                  {p.title}
+                </a>
               ))}
+            </div>
+
+            <div className="hidden xl:flex items-center gap-3 shrink-0">
               {installPrompt && !isInstalled && (
-                <button onClick={handleInstall} className="modern-button text-white px-4 py-2 rounded-full text-sm font-semibold">Install App</button>
+                <button onClick={handleInstall} className="modern-button text-white px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap">Install App</button>
               )}
             </div>
+
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="md:hidden modern-button text-white px-3 py-2 rounded-xl"
+              className="xl:hidden modern-button text-white px-3 py-2 rounded-xl shrink-0"
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
             >
@@ -359,11 +370,11 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
           </div>
 
           {menuOpen && (
-            <div className="md:hidden mt-3 pb-2 border-t border-white/10 pt-3">
-              <div className="grid grid-cols-2 gap-2 text-sm">
+            <div className="xl:hidden mt-3 pb-2 border-t border-white/10 pt-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
                 {navPages.map((p) => {
                   const href = singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug);
-                  return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center">{p.title}</a>;
+                  return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center whitespace-nowrap">{p.title}</a>;
                 })}
               </div>
               {installPrompt && !isInstalled && (
