@@ -1,8 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #1a0b2e;
-  --foreground: #ffffff;
+  --background: #fff5f8;
+  --foreground: #4a2535;
+  --font-dancing: "Dancing Script";
+  --font-playfair: "Playfair Display";
+  --font-poppins: "Poppins";
 }
 
 @theme inline {
@@ -20,7 +24,7 @@ html {
 body {
   font-family: var(--font-poppins), "Poppins", sans-serif;
   color: var(--foreground);
-  background: #1a102f;
+  background: #fff5f8;
   min-height: 100vh;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -38,11 +42,10 @@ body::before {
   width: 100%;
   height: 100%;
   background-image:
-    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
-    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
-    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
-    radial-gradient(2px 2px at 160px 30px, #ffffff, transparent);
+    radial-gradient(120px 120px at 8% 18%, rgba(251,113,133,0.08), transparent 72%),
+    radial-gradient(180px 180px at 88% 36%, rgba(225,29,104,0.06), transparent 74%),
+    radial-gradient(1px 1px at 20px 30px, rgba(225,29,104,0.22), transparent),
+    radial-gradient(2px 2px at 90px 70px, rgba(251,113,133,0.2), transparent);
   background-repeat: repeat;
   background-size: 200px 100px;
   animation: twinkle 4s ease-in-out infinite alternate;
@@ -292,3 +295,48 @@ body::before {
 @media (max-width: 768px) {
   .timeline-dot::before { top: 20px; }
 }
+
+/* Main project day-mode palette */
+#soh-main {
+  --rose-primary: #e11d68;
+  --rose-accent: #fb7185;
+  --plum-copy: #4a2535;
+  color: var(--plum-copy);
+  color-scheme: light;
+  background: linear-gradient(145deg, #fff5f8 0%, #fff0f5 48%, #ffe4ee 100%) !important;
+}
+
+#soh-main [class*="text-white"] { color: #4a2535 !important; text-shadow: none; }
+#soh-main [class*="text-pink-"] { color: #b83b67 !important; }
+#soh-main [class*="text-purple-"] { color: #c33b70 !important; }
+#soh-main .glow-text { color: #54283c !important; text-shadow: 0 2px 18px rgba(225, 29, 104, .12); }
+#soh-main .gold-accent { color: #c33b70; text-shadow: none; }
+#soh-main [class*="bg-white/"] { background-color: rgba(255,255,255,.62) !important; }
+#soh-main [class*="border-white/"] { border-color: rgba(225,29,104,.14) !important; }
+#soh-main .soh-nav { border-color: rgba(225,29,104,.14) !important; background: rgba(255,250,252,.82) !important; box-shadow: 0 10px 32px rgba(117,43,73,.09); }
+#soh-main .soh-brand { color: #bd285f !important; text-decoration: none; text-shadow: none; }
+#soh-main .soh-nav-link { color: #704055 !important; text-decoration: none; }
+#soh-main .soh-nav-link:hover { color: #e11d68 !important; }
+#soh-main .soh-menu-button { border: 1px solid rgba(225,29,104,.18); color: #a82f5e; background: rgba(255,255,255,.76); cursor: pointer; }
+#soh-main .soh-gift-menu { position: relative; color: #a52e5e; }
+#soh-main .soh-gift-menu summary { list-style: none; cursor: pointer; padding: 10px 14px; border: 1px solid rgba(225,29,104,.19); border-radius: 999px; background: rgba(255,255,255,.7); color: #9c315c; font-size: 13px; font-weight: 700; }
+#soh-main .soh-gift-menu summary::-webkit-details-marker { display: none; }
+#soh-main .soh-gift-dropdown { position: absolute; top: calc(100% + 9px); right: 0; width: 185px; padding: 7px; border: 1px solid rgba(225,29,104,.14); border-radius: 15px; background: rgba(255,255,255,.96); box-shadow: 0 14px 35px rgba(117,43,73,.14); }
+#soh-main .soh-gift-dropdown a, #soh-main .soh-mobile-link { display: block; color: #744258 !important; background: rgba(255,255,255,.78); border: 1px solid rgba(225,29,104,.12); text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+#soh-main .soh-gift-dropdown a { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+#soh-main .soh-gift-dropdown a span { float: right; color: #e11d68; }
+#soh-main .soh-gift-dropdown a:hover, #soh-main .soh-mobile-link:hover { color: #b91c52 !important; background: #fff0f5; }
+#soh-main .soh-gift-mobile { color: #b91c52 !important; background: #fff0f5; }
+#soh-main .modern-button { color: #9e2855 !important; border-color: rgba(225,29,104,.2); background: linear-gradient(135deg, rgba(255,255,255,.93), rgba(255,226,237,.82)); box-shadow: 0 8px 22px rgba(139,45,82,.09); }
+#soh-main .modern-button:hover { color: #8d214b !important; background: #fff; box-shadow: 0 12px 27px rgba(225,29,104,.15); }
+#soh-main .glass-card, #soh-main .reason-card { color: #4a2535; border-color: rgba(255,255,255,.94); background: rgba(255,255,255,.66); box-shadow: 0 15px 40px rgba(126,46,79,.09), inset 0 1px rgba(255,255,255,.9); }
+#soh-main .reason-card:hover { background: rgba(255,255,255,.92); box-shadow: 0 18px 40px rgba(225,29,104,.14); }
+#soh-main .photo-frame { border-color: rgba(255,255,255,.94); background: rgba(255,255,255,.82); box-shadow: 0 12px 32px rgba(126,46,79,.12); }
+#soh-main .photo-frame:hover { box-shadow: 0 20px 45px rgba(225,29,104,.19); }
+#soh-main .violet-glow { box-shadow: 0 14px 38px rgba(225,29,104,.1), inset 0 1px 0 rgba(255,255,255,.9); }
+#soh-main .love-gradient, #soh-main .love-meter { background: linear-gradient(135deg,#e11d68,#fb7185); }
+#soh-main .love-meter { color: #fff !important; }
+#soh-main .floating-heart, #soh-main .floating-rose { color: rgba(225,29,104,.72); }
+#soh-main .floating-butterfly, #soh-main .enhanced-sparkle { color: #df5c8b; filter: drop-shadow(0 0 10px rgba(225,29,104,.26)); text-shadow: 0 0 16px rgba(225,29,104,.18); }
+#soh-main .timeline-dot::before { background: #e11d68; box-shadow: 0 0 18px rgba(225,29,104,.34); }
+#soh-main footer { color: #704b5a !important; }

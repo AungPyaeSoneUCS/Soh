@@ -5,8 +5,8 @@ export default function manifest() {
     description: "A little love page made by Aung Pyae Sone for Soh Soh (Ei Wai Lwin Htet).",
     start_url: "/",
     display: "standalone",
-    background_color: "#1a0b2e",
-    theme_color: "#8b5cf6",
+    background_color: "#FFF5F8",
+    theme_color: "#E11D68",
     orientation: "portrait",
     icons: [
       {

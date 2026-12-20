@@ -88,8 +88,8 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
   const letterSign = settings.loveLetterSign || "{letterSign}";
   const footerText = settings.footerText || "{footerText}";
   const footerDates = settings.footerDates || "{footerDates}";
-  const themeColor = settings.themeColor || "#8b5cf6";
-  const bgColor = settings.bgColor || "#1a102f";
+  const themeColor = !settings.themeColor || settings.themeColor.toLowerCase() === "#8b5cf6" ? "#E11D68" : settings.themeColor;
+  const bgColor = !settings.bgColor || settings.bgColor.toLowerCase() === "#1a102f" ? "#FFF5F8" : settings.bgColor;
   const fontStyle = settings.fontStyle || "romantic";
   const fontFamily = fontStyle === "modern" ? "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" : "var(--font-poppins), Poppins, sans-serif";
   const visiblePhotos = ((photos && photos.length) ? photos : DEFAULT_PHOTOS).filter((p) => Number(p.visible) === 1);
@@ -336,35 +336,40 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
   const currentQuote = LOVE_QUOTES[quoteIndex];
 
   return (
-    <main className="min-h-screen overflow-x-hidden" style={{ backgroundColor: bgColor, fontFamily, ["--theme-color"]: themeColor }}>
+    <main id="soh-main" className="soh-main min-h-screen overflow-x-hidden" style={{ backgroundColor: bgColor, fontFamily, ["--theme-color"]: themeColor }}>
       <div ref={heartsContainerRef} id="heartsContainer" />
       <div ref={rosesContainerRef} id="rosesContainer" />
       <div ref={butterfliesContainerRef} id="butterfliesContainer" />
       <div ref={particlesContainerRef} id="particlesContainer" />
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/10 backdrop-blur-lg shadow-xl z-50 border-b border-white/10">
+      <nav className="soh-nav fixed top-0 w-full bg-white/10 backdrop-blur-lg shadow-xl z-50 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
           <div className="flex items-center justify-between gap-4">
-            <a href="/" className="font-dancing text-2xl sm:text-3xl luxury-text text-purple-200 leading-none shrink-0">💕 {siteName}</a>
+            <a href="/" className="soh-brand font-dancing text-2xl sm:text-3xl luxury-text leading-none shrink-0">💕 {siteName}</a>
 
             <div className="hidden xl:flex flex-1 items-center justify-center gap-6 text-sm 2xl:text-base min-w-0 overflow-hidden">
               {navWindow.map((p, idx) => (
                 <a
                   key={`${p.slug}-${idx}-${navOffset}`}
                   href={singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug)}
-                  className="luxury-text text-white/85 hover:text-pink-200 transition-all duration-500 whitespace-nowrap"
+                  className="soh-nav-link luxury-text transition-all duration-500 whitespace-nowrap"
                 >
                   {p.title}
                 </a>
               ))}
             </div>
 
-            <div className="hidden xl:block shrink-0 w-[40px]" />
+            <details className="soh-gift-menu hidden xl:block shrink-0">
+              <summary>🎁 Gift</summary>
+              <div className="soh-gift-dropdown">
+                <a href="/gift-for-2026">Gift for 2026 <span>♡</span></a>
+              </div>
+            </details>
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="xl:hidden modern-button text-white px-3 py-2 rounded-xl shrink-0"
+              className="soh-menu-button xl:hidden px-3 py-2 rounded-xl shrink-0"
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
             >
@@ -377,8 +382,9 @@ export default function HomeClient({ settings = {}, pages = [], photos = [], sin
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
                 {navPages.map((p) => {
                   const href = singleSection ? (p.slug === 'home' ? '/' : '/' + p.slug) : (p.slug === 'home' ? '#home' : '#' + p.slug);
-                  return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="luxury-text text-white/90 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-center whitespace-nowrap">{p.title}</a>;
+                  return <a key={p.slug} href={href} onClick={() => setMenuOpen(false)} className="soh-mobile-link luxury-text rounded-xl px-3 py-2 text-center whitespace-nowrap">{p.title}</a>;
                 })}
+                <a href="/gift-for-2026" onClick={() => setMenuOpen(false)} className="soh-mobile-link soh-gift-mobile luxury-text rounded-xl px-3 py-2 text-center whitespace-nowrap">🎁 Gift for 2026</a>
               </div>
             </div>
           )}
