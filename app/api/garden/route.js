@@ -1,16 +1,35 @@
 import { NextResponse } from "next/server";
-import { addGardenPlant, clearGardenPlants, getGardenPlants } from "@/lib/db";
+import { addGardenPlant, clearGardenPlants, getGardenPlants, isSupabaseEnabled } from "@/lib/db";
 
 const ALLOWED_FLOWERS = new Set(["🌹", "🌷", "🌸", "💐"]);
 const MAX_PLANTS = 500;
+
+function databaseFailure(error, action) {
+  const code = String(error?.code || "");
+  const detail = String(error?.message || "");
+
+  if (process.env.VERCEL && !isSupabaseEnabled()) {
+    return "Persistent garden storage is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY as server-side environment variables, then redeploy.";
+  }
+  if (["42P01", "PGRST205"].includes(code) || /garden_plants.*(not exist|not found)|schema cache/i.test(detail)) {
+    return "The garden table is missing. Run supabase/migration-5-garden.sql in your Supabase SQL Editor, then try again.";
+  }
+  if (["42501", "PGRST301"].includes(code) || /row-level security|permission denied|not allowed/i.test(detail)) {
+    return "Supabase denied access to the garden table. Check its permissions and keep SUPABASE_SERVICE_ROLE_KEY server-side (never use a NEXT_PUBLIC_ variable for it).";
+  }
+  if (/fetch failed|enotfound|econn|timeout/i.test(detail)) {
+    return "Could not reach Supabase. Check the server-side Supabase URL and network settings.";
+  }
+  console.warn(`Garden database ${action} failed${code ? ` (${code})` : ""}:`, error);
+  return `Could not ${action} the rose garden. Check the server logs${code ? ` (database code ${code})` : ""}.`;
+}
 
 export async function GET() {
   try {
     const plants = await getGardenPlants();
     return NextResponse.json({ ok: true, plants });
   } catch (error) {
-    console.warn("Could not load the saved rose garden:", error);
-    return NextResponse.json({ ok: false, error: "The garden database is not configured yet." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: databaseFailure(error, "load") }, { status: 503 });
   }
 }
 
@@ -37,8 +56,7 @@ export async function POST(request) {
     const savedPlant = await addGardenPlant({ x, y, flower, size });
     return NextResponse.json({ ok: true, plant: savedPlant }, { status: 201 });
   } catch (error) {
-    console.warn("Could not save a rose in the garden:", error);
-    return NextResponse.json({ ok: false, error: "The rose could not be saved. Check the database setup and try again." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: databaseFailure(error, "save") }, { status: 503 });
   }
 }
 
@@ -47,7 +65,6 @@ export async function DELETE() {
     await clearGardenPlants();
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.warn("Could not clear the saved rose garden:", error);
-    return NextResponse.json({ ok: false, error: "The garden could not be reset." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: databaseFailure(error, "reset") }, { status: 503 });
   }
 }

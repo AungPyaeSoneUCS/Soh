@@ -119,7 +119,7 @@ public/
   sw.js                      # Versioned service worker
 ```
 
-For Supabase deployments, apply `supabase/migration-5-garden.sql` once to create the persistent rose garden table. Local SQLite installs create the table automatically.
+For Supabase deployments, set `SUPABASE_URL` and a server-only `SUPABASE_SECRET_KEY` or `SUPABASE_SERVICE_ROLE_KEY` in the hosting environment, then apply `supabase/migration-5-garden.sql` once to create the persistent rose garden table. Never expose a secret/service-role key through a `NEXT_PUBLIC_` variable. Local SQLite installs create the table automatically.
 
 ## 💌 Personal Note
 
