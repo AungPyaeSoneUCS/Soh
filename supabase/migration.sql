@@ -24,6 +24,15 @@ create table if not exists sessions (
   token text primary key,
   created_at timestamptz not null default now()
 );
+
+create table if not exists garden_plants (
+  id bigserial primary key,
+  x double precision not null,
+  y double precision not null,
+  flower text not null,
+  size double precision not null,
+  created_at timestamptz not null default now()
+);
 insert into settings (key, value) values
   ('siteName','Soh Soh'),
   ('heroTitle','Soh Soh, How Much I Love You'),

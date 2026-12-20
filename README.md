@@ -88,16 +88,38 @@ npm start
 
 ```text
 app/
-  layout.js        # App layout + metadata
-  page.js          # Main love page (UI + interactions)
-  globals.css      # Styles and animations
-  manifest.js      # PWA manifest
+  page.js                    # Home route
+  [slug]/page.js             # Fallback for section routes
+  gallery/page.js            # Photo gallery
+  meter/page.js              # Love meter
+  reasons/page.js            # Reasons
+  memories/page.js           # Memories
+  quotes/page.js             # Quotes
+  garden/page.js             # Database-backed rose garden
+  letter/page.js             # Love letter
+  dates/page.js              # Special dates
+  timeline/page.js           # Our story
+  gift-for-2026/page.js      # Passcode gift experience
+  components/
+    SiteNavbar.js            # Shared, grouped navigation
+    SitePageClient.js        # Shared page shell
+    sections/                # One component per main section
+  api/garden/route.js        # Garden persistence API
+  globals.css                # Shared theme and styles
+  manifest.js                # PWA manifest
+lib/
+  db.js                      # SQLite / Supabase data layer
+  site-page.js               # Shared section page loader
+supabase/
+  migration-5-garden.sql     # Garden persistence table
 public/
-  photo/           # Photo gallery images
-  icons/           # PWA icons
-  sw.js            # Service worker
-  heart-animation.svg
+  photo/                     # Photo gallery images
+  icons/                     # PWA icons
+  love.mp3                   # Gift page background audio
+  sw.js                      # Versioned service worker
 ```
+
+For Supabase deployments, apply `supabase/migration-5-garden.sql` once to create the persistent rose garden table. Local SQLite installs create the table automatically.
 
 ## 💌 Personal Note
 
