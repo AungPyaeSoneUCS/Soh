@@ -1,4 +1,5 @@
 import "./globals.css";
+import PasscodeGate from "./components/PasscodeGate";
 
 export const metadata = {
   title: "Soh Soh 💕",
@@ -28,7 +29,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-full overflow-x-hidden">{children}</body>
+      <body className="min-h-full overflow-x-hidden">
+        <PasscodeGate>{children}</PasscodeGate>
+      </body>
     </html>
   );
 }

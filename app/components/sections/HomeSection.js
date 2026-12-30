@@ -44,6 +44,7 @@ export default function HomeSection({ settings = {}, photos = [] }) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/gallery" className="modern-button px-6 py-3 font-semibold">📸 Our photos</Link>
           <Link href="/gift-for-2026" className="modern-button px-6 py-3 font-semibold">🎁 Gift for 2026</Link>
+          <Link href="/new-year-2027" className="modern-button px-6 py-3 font-semibold">🎆 New Year 2027</Link>
         </div>
       </div>
     </section>

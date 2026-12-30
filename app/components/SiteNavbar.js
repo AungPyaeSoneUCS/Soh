@@ -62,6 +62,7 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
             <summary>🎁 Gift<span aria-hidden="true">⌄</span></summary>
             <div className="soh-nav-dropdown">
               <Link href="/gift-for-2026" aria-current={pathname === "/gift-for-2026" ? "page" : undefined}>Gift for 2026</Link>
+              <Link href="/new-year-2027" aria-current={pathname === "/new-year-2027" ? "page" : undefined}>🎆 New Year 2027</Link>
             </div>
           </details>
         </div>
@@ -81,7 +82,10 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
         <div className="soh-nav-mobile xl:hidden">
           <Link className="soh-mobile-home" href="/" onClick={() => setMenuOpen(false)}>Home</Link>
           <div className="soh-mobile-groups">{groups.map((group) => renderGroup(group, true))}</div>
-          <Link className="soh-mobile-gift" href="/gift-for-2026" onClick={() => setMenuOpen(false)}>🎁 Gift for 2026</Link>
+          <div className="mt-2 grid gap-2">
+            <Link className="soh-mobile-gift" href="/gift-for-2026" onClick={() => setMenuOpen(false)}>🎁 Gift for 2026</Link>
+            <Link className="soh-mobile-gift" href="/new-year-2027" onClick={() => setMenuOpen(false)}>🎆 New Year 2027</Link>
+          </div>
         </div>
       )}
     </nav>
