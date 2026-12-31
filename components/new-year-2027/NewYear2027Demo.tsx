@@ -1105,6 +1105,10 @@ export default function NewYear2027Demo() {
 
         <p className="mt-6 text-center text-xs text-[#8e7aa6]">
           A gift from Aung Pyae Sone ·{" "}
+          <Link href="/flores-2027" className="font-semibold text-[#b83b67] underline-offset-4 hover:underline">
+            open your colorful Flores Moradas 2027 bouquet
+          </Link>
+          {" · "}
           <Link href="/gift-for-2026" className="font-semibold text-[#b83b67] underline-offset-4 hover:underline">
             see your 2026 gift too
           </Link>

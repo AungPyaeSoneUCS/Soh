@@ -63,6 +63,7 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
             <div className="soh-nav-dropdown">
               <Link href="/gift-for-2026" aria-current={pathname === "/gift-for-2026" ? "page" : undefined}>Gift for 2026</Link>
               <Link href="/new-year-2027" aria-current={pathname === "/new-year-2027" ? "page" : undefined}>🎆 New Year 2027</Link>
+              <Link href="/flores-2027" aria-current={pathname === "/flores-2027" ? "page" : undefined}>🌸 Flores Moradas 2027</Link>
             </div>
           </details>
         </div>
@@ -85,6 +86,7 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
           <div className="mt-2 grid gap-2">
             <Link className="soh-mobile-gift" href="/gift-for-2026" onClick={() => setMenuOpen(false)}>🎁 Gift for 2026</Link>
             <Link className="soh-mobile-gift" href="/new-year-2027" onClick={() => setMenuOpen(false)}>🎆 New Year 2027</Link>
+            <Link className="soh-mobile-gift" href="/flores-2027" onClick={() => setMenuOpen(false)}>🌸 Flores Moradas 2027</Link>
           </div>
         </div>
       )}
