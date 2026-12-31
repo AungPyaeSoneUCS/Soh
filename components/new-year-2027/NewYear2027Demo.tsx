@@ -1109,6 +1109,10 @@ export default function NewYear2027Demo() {
             open your colorful 2027 flower gift
           </Link>
           {" · "}
+          <Link href="/new-year-2027-soh-soh" className="font-semibold text-[#b83b67] underline-offset-4 hover:underline">
+            enter your 2027 love galaxy
+          </Link>
+          {" · "}
           <Link href="/gift-for-2026" className="font-semibold text-[#b83b67] underline-offset-4 hover:underline">
             see your 2026 gift too
           </Link>

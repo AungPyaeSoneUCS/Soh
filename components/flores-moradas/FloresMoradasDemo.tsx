@@ -1027,6 +1027,9 @@ export default function FloresMoradasDemo() {
           <Link href="/new-year-2027" className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-200 bg-white/70 px-4 py-2 transition hover:bg-white">
             <PartyPopper className="h-3.5 w-3.5" aria-hidden="true" /> {copy.nextGift}
           </Link>
+          <Link href="/new-year-2027-soh-soh" className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white/70 px-4 py-2 transition hover:bg-white">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Soh Soh&apos;s 2027 Love Galaxy
+          </Link>
           <span className="inline-flex items-center gap-1 text-rose-600">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {copy.footerLove}
           </span>

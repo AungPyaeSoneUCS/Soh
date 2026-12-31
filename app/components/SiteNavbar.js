@@ -64,6 +64,7 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
               <Link href="/gift-for-2026" aria-current={pathname === "/gift-for-2026" ? "page" : undefined}>Gift for 2026</Link>
               <Link href="/new-year-2027" aria-current={pathname === "/new-year-2027" ? "page" : undefined}>🎆 New Year 2027</Link>
               <Link href="/flores-2027" aria-current={pathname === "/flores-2027" ? "page" : undefined}>🌸 2027 Flower Gift</Link>
+              <Link href="/new-year-2027-soh-soh" aria-current={pathname === "/new-year-2027-soh-soh" ? "page" : undefined}>✨ 2027 Love Galaxy</Link>
             </div>
           </details>
         </div>
@@ -87,6 +88,7 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [] }) {
             <Link className="soh-mobile-gift" href="/gift-for-2026" onClick={() => setMenuOpen(false)}>🎁 Gift for 2026</Link>
             <Link className="soh-mobile-gift" href="/new-year-2027" onClick={() => setMenuOpen(false)}>🎆 New Year 2027</Link>
             <Link className="soh-mobile-gift" href="/flores-2027" onClick={() => setMenuOpen(false)}>🌸 2027 Flower Gift</Link>
+            <Link className="soh-mobile-gift" href="/new-year-2027-soh-soh" onClick={() => setMenuOpen(false)}>✨ 2027 Love Galaxy</Link>
           </div>
         </div>
       )}

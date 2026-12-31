@@ -46,6 +46,7 @@ export default function HomeSection({ settings = {}, photos = [] }) {
           <Link href="/gift-for-2026" className="modern-button px-6 py-3 font-semibold">🎁 Gift for 2026</Link>
           <Link href="/new-year-2027" className="modern-button px-6 py-3 font-semibold">🎆 New Year 2027</Link>
           <Link href="/flores-2027" className="modern-button px-6 py-3 font-semibold">🌸 2027 Flower Gift</Link>
+          <Link href="/new-year-2027-soh-soh" className="modern-button px-6 py-3 font-semibold">✨ 2027 Love Galaxy</Link>
         </div>
       </div>
     </section>
