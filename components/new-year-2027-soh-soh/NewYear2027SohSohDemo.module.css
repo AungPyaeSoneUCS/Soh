@@ -69,6 +69,43 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-stroke: 0.5px rgba(76, 29, 149, 0.28);
+  paint-order: stroke fill;
+}
+
+.glowLayer {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.glowLayer::before {
+  content: attr(data-glow);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  filter: blur(11px);
+  opacity: 0.62;
+}
+
+.goldGlow::before {
+  color: #fde68a;
+}
+
+.champagneGlow::before {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef08a 40%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.roseGlowLayer::before {
+  color: #f472b6;
 }
 
 .stage {
@@ -96,7 +133,8 @@
 
 .goldText {
   color: #fde68a;
-  text-shadow: 0 0 22px rgba(250, 204, 21, 0.5), 0 0 54px rgba(245, 158, 11, 0.28);
+  -webkit-text-stroke: 0.7px rgba(120, 53, 15, 0.52);
+  paint-order: stroke fill;
 }
 
 .champagneText {
@@ -104,12 +142,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 26px rgba(250, 204, 21, 0.42));
+  -webkit-text-stroke: 0.8px rgba(120, 53, 15, 0.55);
+  paint-order: stroke fill;
 }
 
 .roseGlow {
   color: #fbcfe8;
-  text-shadow: 0 0 22px rgba(244, 114, 182, 0.7), 0 0 54px rgba(225, 29, 72, 0.4);
+  -webkit-text-stroke: 0.7px rgba(131, 24, 67, 0.5);
+  paint-order: stroke fill;
 }
 
 .gradientButton {

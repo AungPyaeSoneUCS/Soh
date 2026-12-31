@@ -1176,10 +1176,13 @@ export default function NewYear2027SohSohDemo() {
               >
                 <div className="pointer-events-none absolute inset-0 rounded-3xl shadow-[inset_0_0_95px_rgba(245,158,11,0.16)]" aria-hidden="true" />
                 <div className="relative z-10 flex flex-col items-center text-center" data-overlay="">
-                  <h2 className={`${styles.serifText} ${styles.goldText} text-3xl leading-tight sm:text-5xl`}>
-                    Happy New Year
-                    <br />
-                    2027, Soh Soh
+                  <h2 className={`${styles.serifText} flex flex-col items-center gap-1.5 text-3xl leading-tight sm:text-5xl`}>
+                    <span className={`${styles.glowLayer} ${styles.goldGlow} ${styles.goldText}`} data-glow="Happy New Year">
+                      Happy New Year
+                    </span>
+                    <span className={`${styles.glowLayer} ${styles.goldGlow} ${styles.goldText}`} data-glow="2027, Soh Soh">
+                      2027, Soh Soh
+                    </span>
                   </h2>
                   <div className="my-6">
                     <ClockEmblem />
@@ -1248,16 +1251,30 @@ export default function NewYear2027SohSohDemo() {
                       >
                         {centerpieceIndex === 0 ? <ParticleHeart reduced={reduced} /> : null}
                         {centerpieceIndex === 1 ? (
-                          <div className="px-4">
-                            <p className={`${styles.serifText} ${styles.goldText} text-2xl sm:text-4xl`}>Happy New Year</p>
-                            <p className={`${styles.serifText} ${styles.champagneText} text-7xl font-bold leading-none sm:text-9xl`}>2027</p>
+                          <div className="flex flex-col items-center gap-2 px-4">
+                            <p
+                              className={`${styles.glowLayer} ${styles.goldGlow} ${styles.serifText} ${styles.goldText} text-2xl sm:text-4xl`}
+                              data-glow="Happy New Year"
+                            >
+                              Happy New Year
+                            </p>
+                            <p
+                              className={`${styles.glowLayer} ${styles.champagneGlow} ${styles.serifText} ${styles.champagneText} text-7xl font-bold leading-none sm:text-9xl`}
+                              data-glow="2027"
+                            >
+                              2027
+                            </p>
                           </div>
                         ) : null}
                         {centerpieceIndex === 2 ? (
-                          <p className={`${styles.scriptText} ${styles.roseGlow} px-4 text-5xl sm:text-7xl`}>I Love You, Soh Soh</p>
+                          <p className={`${styles.glowLayer} ${styles.roseGlowLayer} ${styles.scriptText} ${styles.roseGlow} px-4 text-5xl sm:text-7xl`} data-glow="I Love You, Soh Soh">
+                            I Love You, Soh Soh
+                          </p>
                         ) : null}
                         {centerpieceIndex === 3 ? (
-                          <p className={`${styles.serifText} ${styles.goldText} px-4 text-3xl sm:text-5xl`}>From Today, Forever · ∞</p>
+                          <p className={`${styles.glowLayer} ${styles.goldGlow} ${styles.serifText} ${styles.goldText} px-4 text-3xl sm:text-5xl`} data-glow="From Today, Forever · ∞">
+                            From Today, Forever · ∞
+                          </p>
                         ) : null}
                       </motion.div>
                     </AnimatePresence>
@@ -1313,7 +1330,11 @@ export default function NewYear2027SohSohDemo() {
                           {letterIndex + 1} / {LETTERS.length}
                         </span>
                       </div>
-                      <h3 id="love-letter-title" className={`${styles.serifText} ${styles.goldText} mt-1 text-2xl sm:text-3xl`}>
+                      <h3
+                        id="love-letter-title"
+                        className={`${styles.glowLayer} ${styles.goldGlow} ${styles.serifText} ${styles.goldText} mt-1 self-start text-2xl sm:text-3xl`}
+                        data-glow={LETTERS[letterIndex].title}
+                      >
                         {LETTERS[letterIndex].title}
                       </h3>
                       <p className="mt-2 overflow-y-auto pr-1 text-[12.5px] leading-relaxed text-rose-50/90 sm:text-[13.5px]">
