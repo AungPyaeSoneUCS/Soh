@@ -128,8 +128,6 @@ const COPY = {
   chatDay: "Today",
   chatTitle: "A little 2027 surprise for Soh Soh",
   chatAction: "Open your flower gift",
-  chatTime: "5:15 p.m.",
-  chatHint: "Tap the message to open your gift",
   loaderTop: "Loading your bouquet of",
   loaderBottom: "Colorful Flowers...",
   bouquetTop: "Happy New Year 2027",
@@ -865,14 +863,8 @@ function ChatIntro({
               </span>
             </span>
           </button>
-          <div className="mt-2 flex items-center justify-end gap-1.5 px-1 text-[10px] text-emerald-200/55">
-            <span>{copy.chatTime}</span>
-          </div>
         </div>
       </div>
-      <p className="relative z-10 mt-6 flex items-center gap-2 text-xs text-emerald-100/65">
-        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> {copy.chatHint}
-      </p>
     </motion.div>
   );
 }

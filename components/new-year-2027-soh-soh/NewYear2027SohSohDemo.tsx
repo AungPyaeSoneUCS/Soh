@@ -1156,12 +1156,8 @@ export default function NewYear2027SohSohDemo() {
                         <span className="mt-0.5 block text-[11px] text-emerald-200/60">HTML · 79 kB</span>
                       </span>
                     </button>
-                    <div className="mt-1 flex justify-end px-1 text-[10px] text-emerald-200/55">5:15 p.m.</div>
                   </div>
                 </div>
-                <p className="relative z-10 mt-6 flex items-center gap-2 text-xs text-emerald-100/65">
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> Tap the message to begin your 2027 universe
-                </p>
               </motion.div>
             ) : null}
 
