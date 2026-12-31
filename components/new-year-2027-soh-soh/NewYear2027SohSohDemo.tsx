@@ -9,7 +9,6 @@ import {
   Gift,
   Heart,
   MessageCircle,
-  PartyPopper,
   RotateCcw,
   Sparkles,
   Star,
@@ -82,7 +81,6 @@ interface OrbitNode {
 interface EngineApi {
   startWarp: (onDone: () => void) => void;
   launchBurst: (kind?: BurstKind, x?: number, y?: number) => void;
-  launchVolley: () => void;
   redraw: () => void;
 }
 
@@ -756,12 +754,6 @@ export default function NewYear2027SohSohDemo() {
       playChime();
     };
 
-    const launchVolley = () => {
-      for (let i = 0; i < 3; i += 1) {
-        window.setTimeout(() => launchBurst(i === 1 ? "heart" : "gold"), i * 260);
-      }
-    };
-
     const resetWarp = (onDone: () => void) => {
       warpStart = performance.now();
       warpDone = false;
@@ -1040,7 +1032,6 @@ export default function NewYear2027SohSohDemo() {
     engineRef.current = {
       startWarp: resetWarp,
       launchBurst,
-      launchVolley,
       redraw: () => renderFrame(performance.now(), 0.016),
     };
 
@@ -1392,23 +1383,20 @@ export default function NewYear2027SohSohDemo() {
           </button>
           <div className="mx-1 hidden h-5 w-px bg-violet-200 sm:block" aria-hidden="true" />
           <div className="flex flex-wrap items-center justify-center gap-1 rounded-full bg-violet-100/70 p-1">
-            {CENTERPIECES.map((label, index) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => {
-                  setCenterpiece(index);
-                  if (stage !== "galaxy" && stage !== "card") setStage("galaxy");
-                  if (stage === "card") closeCard();
-                }}
-                aria-pressed={centerpieceIndex === index}
-                className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold transition ${
-                  centerpieceIndex === index ? "bg-white text-violet-900 shadow-sm" : "text-violet-600 hover:text-violet-900"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setCenterpiece(0);
+                if (stage !== "galaxy" && stage !== "card") setStage("galaxy");
+                if (stage === "card") closeCard();
+              }}
+              aria-pressed={centerpieceIndex === 0}
+              className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold transition ${
+                centerpieceIndex === 0 ? "bg-white text-violet-900 shadow-sm" : "text-violet-600 hover:text-violet-900"
+              }`}
+            >
+              Heart
+            </button>
           </div>
           <div className="mx-1 hidden h-5 w-px bg-violet-200 sm:block" aria-hidden="true" />
           <button
@@ -1417,13 +1405,6 @@ export default function NewYear2027SohSohDemo() {
             className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-fuchsia-800 transition hover:bg-fuchsia-100/80 sm:text-sm"
           >
             <Gift className="h-4 w-4" aria-hidden="true" /> Love letters (8)
-          </button>
-          <button
-            type="button"
-            onClick={() => engineRef.current?.launchVolley()}
-            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-100/80 sm:text-sm"
-          >
-            <PartyPopper className="h-4 w-4" aria-hidden="true" /> Fireworks
           </button>
           <button
             type="button"
