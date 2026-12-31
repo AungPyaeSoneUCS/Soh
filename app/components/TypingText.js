@@ -8,17 +8,23 @@ export default function TypingText({ text, speed = 55, className = "", cursor = 
 
   useEffect(() => {
     let i = 0;
-    setValue("");
-    setDone(false);
-    const timer = setInterval(() => {
-      i += 1;
-      setValue(text.slice(0, i));
-      if (i >= text.length) {
-        clearInterval(timer);
-        setDone(true);
-      }
-    }, speed);
-    return () => clearInterval(timer);
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      setValue("");
+      setDone(false);
+      timer = setInterval(() => {
+        i += 1;
+        setValue(text.slice(0, i));
+        if (i >= text.length) {
+          clearInterval(timer);
+          setDone(true);
+        }
+      }, speed);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearInterval(timer);
+    };
   }, [text, speed]);
 
   return (

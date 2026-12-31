@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 const PARTS = [
@@ -143,7 +144,11 @@ export default function AdminPage() {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const p = sp.get("part");
-    if (p && PARTS.some((x) => x.id === p)) setPart(p);
+    if (p && PARTS.some((x) => x.id === p)) {
+      const frame = requestAnimationFrame(() => setPart(p));
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
   }, []);
 
   useEffect(() => {
@@ -172,7 +177,21 @@ export default function AdminPage() {
     }
   }
 
-  useEffect(() => { loadAll(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/admin/session", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (cancelled) return;
+        if (data.ok) await loadAll();
+        else setLoading(false);
+      } catch {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   async function login(e) {
     e.preventDefault();
@@ -298,7 +317,6 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] px-4 py-10" style={{ fontFamily: "Nunito, sans-serif" }}>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -308,7 +326,7 @@ export default function AdminPage() {
                 <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#A3A3A3]">Admin Dashboard</div>
               </div>
             </div>
-            <a href="/" className="rounded-full border-2 border-[#D946EF] px-5 py-2.5 text-[14px] font-bold text-[#D946EF] hover:bg-[#FDF4FF] transition">Back to site</a>
+            <Link href="/" className="rounded-full border-2 border-[#D946EF] px-5 py-2.5 text-[14px] font-bold text-[#D946EF] hover:bg-[#FDF4FF] transition">Back to site</Link>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2 items-stretch">
@@ -393,8 +411,6 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#171717]" style={{ fontFamily: "Nunito, sans-serif" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
       <div className="border-b border-[#E5E5E5] bg-white/95 backdrop-blur sticky top-0 z-30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -405,7 +421,7 @@ export default function AdminPage() {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <a href="/" className="hidden sm:inline-flex rounded-full border-2 border-[#D946EF] px-5 py-2.5 text-[14px] font-bold text-[#D946EF] hover:bg-[#FDF4FF] transition">View site</a>
+            <Link href="/" className="hidden sm:inline-flex rounded-full border-2 border-[#D946EF] px-5 py-2.5 text-[14px] font-bold text-[#D946EF] hover:bg-[#FDF4FF] transition">View site</Link>
             <button onClick={logout} className="rounded-full bg-[#171717] px-5 py-2.5 text-[14px] font-bold text-white hover:bg-[#404040] transition">Logout</button>
           </div>
         </div>
