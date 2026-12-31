@@ -3,7 +3,6 @@
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import {
   ArrowLeft,
-  Download,
   Flower2,
   Gift,
   Heart,
@@ -20,7 +19,6 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import styles from "./FloresMoradasDemo.module.css";
 
 type Stage = "inbox" | "loading" | "bouquet" | "blossom" | "letter";
-type Lang = "es" | "en";
 
 interface Palette {
   name: string;
@@ -124,64 +122,34 @@ const BOKEH = Array.from({ length: 26 }, (_, index) => {
 });
 
 const COPY = {
-  es: {
-    eyebrow: "2027 · REGALO DE AÑO NUEVO",
-    title: "Flores Moradas",
-    subtitle: "Un ramo de colores que florece para Soh Soh, con una carta guardada para ti.",
-    chatDay: "Hoy",
-    chatFile: "Para Ti ❤️.html",
-    chatMeta: "HTML · 217 B",
-    chatTime: "5:15 p.m.",
-    chatHint: "Toca el archivo para abrir tu regalo",
-    loaderTop: "Cargando tu ramo de",
-    loaderBottom: "Flores Moradas...",
-    bouquetTop: "Feliz Año Nuevo 2027",
-    bouquetBottom: "Flores Moradas",
-    bouquetNote: "Para Soh Soh, con todo mi amor",
-    letterFor: "Para Ti, Soh Soh",
-    letterLine1: "Cuanto más tiempo estoy",
-    letterLine2: "contigo, más te amo.",
-    letterSign: "Te Amo · 2027",
-    letterHint: "Toca la carta para volver al ramo",
-    replay: "Repetir",
-    autoplay: "Auto",
-    openLetter: "Abrir carta",
-    showBouquet: "Ver ramo",
-    chatIntro: "Chat",
-    backHome: "Volver al inicio",
-    nextGift: "Otro regalo 2027",
-    badgeLabel: "Abrir la carta para ti",
-    closeLabel: "Cerrar la carta y volver al ramo",
-  },
-  en: {
-    eyebrow: "2027 · NEW YEAR GIFT",
-    title: "Flores Moradas",
-    subtitle: "A colorful bouquet blooming for Soh Soh, with a keepsake letter just for you.",
-    chatDay: "Today",
-    chatFile: "For You ❤️.html",
-    chatMeta: "HTML · 217 B",
-    chatTime: "5:15 p.m.",
-    chatHint: "Tap the file to open your gift",
-    loaderTop: "Loading your bouquet of",
-    loaderBottom: "Flores Moradas...",
-    bouquetTop: "Happy New Year 2027",
-    bouquetBottom: "Colorful Flowers",
-    bouquetNote: "For Soh Soh, with all my love",
-    letterFor: "For You, Soh Soh",
-    letterLine1: "The longer I am",
-    letterLine2: "with you, the more I love you.",
-    letterSign: "I Love You · 2027",
-    letterHint: "Tap the card to return to the bouquet",
-    replay: "Replay",
-    autoplay: "Auto-play",
-    openLetter: "Open letter",
-    showBouquet: "Show bouquet",
-    chatIntro: "Chat intro",
-    backHome: "Back to home",
-    nextGift: "Another 2027 gift",
-    badgeLabel: "Open the letter for you",
-    closeLabel: "Close the letter and return to the bouquet",
-  },
+  eyebrow: "2027 · NEW YEAR GIFT FOR SOH SOH",
+  title: "Soh Soh's Colorful Flowers",
+  subtitle: "A bright 2027 bouquet blooming just for Soh Soh, with a keepsake letter.",
+  chatDay: "Today",
+  chatTitle: "A little 2027 surprise for Soh Soh",
+  chatAction: "Open your flower gift",
+  chatTime: "5:15 p.m.",
+  chatHint: "Tap the message to open your gift",
+  loaderTop: "Loading your bouquet of",
+  loaderBottom: "Colorful Flowers...",
+  bouquetTop: "Happy New Year 2027",
+  bouquetBottom: "Colorful Flowers",
+  bouquetNote: "For Soh Soh, with all my love",
+  letterFor: "For You, Soh Soh",
+  letterLine1: "The longer I am",
+  letterLine2: "with you, the more I love you.",
+  letterSign: "I Love You · 2027",
+  letterHint: "Tap the card to return to the bouquet",
+  replay: "Replay",
+  autoplay: "Auto-play",
+  openLetter: "Open letter",
+  showBouquet: "Show bouquet",
+  chatIntro: "Message",
+  backHome: "Back to home",
+  nextGift: "Another 2027 gift",
+  badgeLabel: "Open the letter for you",
+  closeLabel: "Close the letter and return to the bouquet",
+  footerLove: "Made with love for Soh Soh",
 } as const;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -415,7 +383,7 @@ function MoonlitBouquet({
   reduced,
   onOpenLetter,
 }: {
-  copy: (typeof COPY)["es"] | (typeof COPY)["en"];
+  copy: typeof COPY;
   reduced: boolean;
   onOpenLetter: () => void;
 }) {
@@ -612,7 +580,7 @@ function LoaderStage({
   reduced,
   onDone,
 }: {
-  copy: (typeof COPY)["es"] | (typeof COPY)["en"];
+  copy: typeof COPY;
   reduced: boolean;
   onDone: () => void;
 }) {
@@ -713,7 +681,7 @@ function LetterCard({
   reduced,
   onClose,
 }: {
-  copy: (typeof COPY)["es"] | (typeof COPY)["en"];
+  copy: typeof COPY;
   reduced: boolean;
   onClose: () => void;
 }) {
@@ -860,7 +828,7 @@ function ChatIntro({
   copy,
   onOpen,
 }: {
-  copy: (typeof COPY)["es"] | (typeof COPY)["en"];
+  copy: typeof COPY;
   onOpen: () => void;
 }) {
   return (
@@ -880,23 +848,24 @@ function ChatIntro({
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 text-white shadow-lg">
           <Heart className="h-4 w-4 fill-white" aria-hidden="true" />
         </div>
-        <div className="flex-1 rounded-2xl rounded-bl-md bg-[#0e3d31] p-2.5 shadow-xl ring-1 ring-emerald-400/15">
+        <div className="flex-1 rounded-2xl rounded-bl-md bg-[#0e3d31] p-3.5 shadow-xl ring-1 ring-emerald-400/15">
           <button
             type="button"
             onClick={onOpen}
-            className="group flex w-full items-center gap-3 rounded-xl bg-[#0a2c24] p-3 text-left transition hover:bg-[#103b31]"
-            aria-label={`${copy.chatFile}, ${copy.chatMeta}. ${copy.chatHint}`}
+            className="group flex w-full items-center gap-3 rounded-xl text-left"
+            aria-label={`${copy.chatTitle}. ${copy.chatAction}`}
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-amber-400 text-white shadow">
-              <Heart className="h-5 w-5 fill-white" aria-hidden="true" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-amber-400 text-white shadow-lg">
+              <Gift className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold text-emerald-50">{copy.chatFile}</span>
-              <span className="mt-0.5 block text-[11px] text-emerald-200/60">{copy.chatMeta}</span>
+              <span className="block text-sm font-semibold text-emerald-50">{copy.chatTitle}</span>
+              <span className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-amber-200/90">
+                <Sparkles className="h-3 w-3" aria-hidden="true" /> {copy.chatAction}
+              </span>
             </span>
-            <Download className="h-5 w-5 shrink-0 text-emerald-200/80 transition group-hover:translate-y-0.5 group-hover:text-amber-200" aria-hidden="true" />
           </button>
-          <div className="mt-1 flex items-center justify-end gap-1.5 px-1 text-[10px] text-emerald-200/55">
+          <div className="mt-2 flex items-center justify-end gap-1.5 px-1 text-[10px] text-emerald-200/55">
             <span>{copy.chatTime}</span>
           </div>
         </div>
@@ -911,12 +880,11 @@ function ChatIntro({
 export default function FloresMoradasDemo() {
   const prefersReducedMotion = useReducedMotion();
   const reduced = Boolean(prefersReducedMotion);
-  const [lang, setLang] = useState<Lang>("es");
   const [stage, setStage] = useState<Stage>(reduced ? "bouquet" : "loading");
   const [autoPlay, setAutoPlay] = useState(true);
   const [runId, setRunId] = useState(0);
   const returnFromLetterRef = useRef(false);
-  const copy = COPY[lang];
+  const copy = COPY;
   const effectiveStage: Stage = reduced && (stage === "loading" || stage === "blossom") ? "bouquet" : stage;
 
   const goBouquet = useCallback(() => setStage("bouquet"), []);
@@ -991,7 +959,7 @@ export default function FloresMoradasDemo() {
 
         <section
           className={`${styles.stage} relative h-[470px] w-full overflow-hidden rounded-3xl border border-violet-300/20 sm:h-[520px]`}
-          aria-label="Flores Moradas 2027 animated flower gift"
+          aria-label="Soh Soh's colorful 2027 flower gift"
         >
           <AnimatePresence mode="sync">
             {effectiveStage === "inbox" ? (
@@ -1043,21 +1011,6 @@ export default function FloresMoradasDemo() {
             {effectiveStage === "letter" ? copy.showBouquet : copy.openLetter}
           </button>
           <div className="mx-1 hidden h-5 w-px bg-violet-200 sm:block" aria-hidden="true" />
-          <div className="inline-flex items-center rounded-full bg-violet-100/70 p-0.5">
-            {(["es", "en"] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setLang(option)}
-                aria-pressed={lang === option}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold uppercase transition ${
-                  lang === option ? "bg-white text-violet-800 shadow-sm" : "text-violet-500 hover:text-violet-800"
-                }`}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
           <button
             type="button"
             onClick={showChat}
@@ -1075,7 +1028,7 @@ export default function FloresMoradasDemo() {
             <PartyPopper className="h-3.5 w-3.5" aria-hidden="true" /> {copy.nextGift}
           </Link>
           <span className="inline-flex items-center gap-1 text-rose-600">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Hecho con amor para Soh Soh
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {copy.footerLove}
           </span>
         </div>
       </main>
