@@ -16,8 +16,26 @@ const PARTS = [
   { id: "dates", label: "Special Dates", icon: "📅" },
   { id: "timeline", label: "Our Story", icon: "🕰️" },
   { id: "pages", label: "Pages / Menu", icon: "📑" },
+  { id: "mobile-footer", label: "Mobile Footer", icon: "📱" },
   { id: "theme", label: "Theme / Design", icon: "🎨" },
 ];
+
+const MOBILE_TAB_OPTIONS = [
+  { key: "home", label: "Home", icon: "🏠" },
+  { key: "gallery", label: "Photos", icon: "🖼️" },
+  { key: "meter", label: "Meter", icon: "💗" },
+  { key: "reasons", label: "Reasons", icon: "💌" },
+  { key: "memories", label: "Memories", icon: "🫶" },
+  { key: "quotes", label: "Quotes", icon: "💬" },
+  { key: "garden", label: "Garden", icon: "🌹" },
+  { key: "letter", label: "Letter", icon: "📜" },
+  { key: "dates", label: "Dates", icon: "📅" },
+  { key: "timeline", label: "Story", icon: "🕰️" },
+  { key: "gift", label: "Gifts", icon: "🎁" },
+  { key: "more", label: "More", icon: "⋯" },
+];
+
+const DEFAULT_MOBILE_TABS = ["home", "gallery", "memories", "gift", "more"];
 
 const FIELD_GROUPS = {
   home: [
@@ -101,6 +119,98 @@ function Field({ label, value, onChange, type = "text", multiline = false, place
         />
       )}
     </label>
+  );
+}
+
+function MobileFooterPicker({ value, onChange, onSave, saving }) {
+  const selected = String(value || "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter((key) => MOBILE_TAB_OPTIONS.some((o) => o.key === key))
+    .slice(0, 5);
+
+  const toggle = (key) => {
+    if (selected.includes(key)) onChange(selected.filter((k) => k !== key).join(","));
+    else if (selected.length < 5) onChange([...selected, key].join(","));
+  };
+
+  const move = (key, direction) => {
+    const index = selected.indexOf(key);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= selected.length) return;
+    const next = [...selected];
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next.join(","));
+  };
+
+  return (
+    <div className="rounded-[16px] border border-[#E5E5E5] bg-white p-5 md:p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
+      <h3 className="text-[20px] font-bold text-[#171717]" style={{ fontFamily: "Poppins, sans-serif" }}>Choose the mobile bottom footer</h3>
+      <p className="mt-1 text-[14px] text-[#737373]">Pick up to 5 tabs for the Android-style bottom bar. The hamburger menu in the top bar always stays available.</p>
+
+      <div className="mt-5">
+        <span className="mb-2 block text-[13px] font-semibold text-[#171717]">Available tabs</span>
+        <div className="flex flex-wrap gap-2">
+          {MOBILE_TAB_OPTIONS.map((option) => {
+            const index = selected.indexOf(option.key);
+            const active = index >= 0;
+            const disabled = !active && selected.length >= 5;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                disabled={disabled}
+                onClick={() => toggle(option.key)}
+                className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border-2 px-4 text-[13px] font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${active ? "border-[#D946EF] bg-[#FDF4FF] text-[#A21CAF]" : "border-[#E5E5E5] bg-white text-[#525252] hover:border-[#D946EF]/50"}`}
+              >
+                <span aria-hidden="true">{option.icon}</span>
+                <span>{option.label}</span>
+                {active && <span className="grid h-5 w-5 place-items-center rounded-full bg-[#D946EF] text-[11px] text-white">{index + 1}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <span className="mb-2 block text-[13px] font-semibold text-[#171717]">Selected order ({selected.length}/5)</span>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {selected.map((key, index) => {
+            const option = MOBILE_TAB_OPTIONS.find((o) => o.key === key);
+            return (
+              <div key={key} className="flex items-center justify-between gap-1 rounded-[12px] border border-[#EAEAEA] bg-[#FCFCFC] px-3 py-2 text-[13px] font-semibold text-[#171717]">
+                <span className="truncate"><span aria-hidden="true">{option.icon} </span>{option.label}</span>
+                <span className="flex shrink-0 items-center gap-0.5">
+                  <button type="button" onClick={() => move(key, -1)} disabled={index === 0} aria-label={`Move ${option.label} left`} className="px-1 text-[#A21CAF] disabled:opacity-30">←</button>
+                  <button type="button" onClick={() => move(key, 1)} disabled={index === selected.length - 1} aria-label={`Move ${option.label} right`} className="px-1 text-[#A21CAF] disabled:opacity-30">→</button>
+                </span>
+              </div>
+            );
+          })}
+          {!selected.length && <p className="text-[13px] text-[#A3A3A3]">No tabs selected yet.</p>}
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <span className="mb-2 block text-[13px] font-semibold text-[#171717]">Live preview</span>
+        <div className="mx-auto flex max-w-md items-center justify-around rounded-[20px] border border-[#F5D0E6] bg-[#FFF8FB] px-2 py-2 shadow-[0_4px_16px_rgba(225,29,104,0.08)]">
+          {(selected.length ? selected : DEFAULT_MOBILE_TABS).map((key) => {
+            const option = MOBILE_TAB_OPTIONS.find((o) => o.key === key);
+            return (
+              <div key={key} className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-[12px] py-2 text-[11px] font-bold text-[#B91C52]">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FCE7F0] text-[16px]" aria-hidden="true">{option.icon}</span>
+                <span className="truncate">{option.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <PillButton onClick={onSave} disabled={saving}>{saving ? "Saving..." : "Save mobile footer"}</PillButton>
+        <PillButton variant="ghost" onClick={() => onChange(DEFAULT_MOBILE_TABS.join(","))}>Reset to default</PillButton>
+      </div>
+    </div>
   );
 }
 
@@ -636,6 +746,18 @@ export default function AdminPage() {
                   );
                 })()}
                 {renderSettingsFields(FIELD_GROUPS.letter, { textarea: { key: "loveLetterBody", label: "Letter body (use a blank line for a new paragraph)", placeholder: "Write your love letter..." }, saveKeys: ["loveLetterTitle","loveLetterGreeting","loveLetterSign","loveLetterBody"] })}
+              </div>
+            )}
+
+            {part === "mobile-footer" && (
+              <div className="space-y-6">
+                {sectionTitle("Mobile Footer", "Choose which shortcuts appear in the Android-style bottom navigation bar on phones and tablets.")}
+                <MobileFooterPicker
+                  value={settings?.mobileTabs}
+                  onChange={(v) => updateSetting("mobileTabs", v)}
+                  onSave={() => saveSettings(["mobileTabs"])}
+                  saving={saving}
+                />
               </div>
             )}
 

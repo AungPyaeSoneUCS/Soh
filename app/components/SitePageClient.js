@@ -60,7 +60,13 @@ export default function SitePageClient({ section = "home", settings = {}, pages 
 
   return (
     <main id="soh-main" className="soh-main min-h-screen overflow-x-hidden" style={{ backgroundColor: bgColor, fontFamily: "var(--font-poppins), Poppins, sans-serif", ["--theme-color"]: themeColor }}>
-      <SiteNavbar siteName={siteName} pages={pages} />
+      <SiteNavbar
+        siteName={siteName}
+        pages={pages}
+        mobileTabs={settings.mobileTabs}
+        installPrompt={installPrompt}
+        onInstall={installApp}
+      />
       <div className="soh-page-content">
         <Section settings={settings} photos={photos} />
         {section === "home" && <FinalSection settings={settings} />}

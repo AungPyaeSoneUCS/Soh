@@ -12,7 +12,7 @@ const ALLOWED_KEYS = [
   "datesTitle","herBirthdayLabel","herBirthdayText","myBirthdayLabel","myBirthdayText",
   "timelineTitle","timelineSubtitle",
   "finalTitle","finalText",
-  "footerText","footerDates","themeColor","bgColor","fontStyle",
+  "footerText","footerDates","themeColor","bgColor","fontStyle","mobileTabs",
   "adminEmail","adminPassword","adminPassword2"
 ];
 
