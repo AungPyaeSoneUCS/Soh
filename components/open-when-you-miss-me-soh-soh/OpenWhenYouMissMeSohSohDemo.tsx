@@ -244,6 +244,7 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const reduceMotion = useReducedMotion();
   const [stage, setStage] = useState<Stage>("envelope");
   const [pulled, setPulled] = useState<boolean[]>(Array(PETAL_COUNT).fill(false));
+  const pulledRef = useRef<boolean[]>(Array(PETAL_COUNT).fill(false));
   const [falling, setFalling] = useState<FallingPetal[]>([]);
   const [petalWord, setPetalWord] = useState<string | null>(null);
   const [petalFinal, setPetalFinal] = useState(false);
@@ -342,7 +343,8 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const replay = useCallback(() => {
     clearTimers();
     setStage("envelope");
-    setPulled(Array(PETAL_COUNT).fill(false));
+    pulledRef.current = Array(PETAL_COUNT).fill(false);
+    setPulled([...pulledRef.current]);
     setFalling([]);
     setPetalWord(null);
     setPetalFinal(false);
@@ -362,11 +364,12 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   }, [go, playChime]);
 
   const pullPetal = useCallback((index: number) => {
-    if (pulled[index] || stage !== "petals") return;
-    const nextCount = pulled.filter(Boolean).length + 1;
+    if (pulledRef.current[index] || pulledRef.current.every(Boolean) || stage !== "petals") return;
+    pulledRef.current[index] = true;
+    const nextCount = pulledRef.current.filter(Boolean).length;
     const isFinal = nextCount === PETAL_COUNT;
     const text = isFinal ? "loves me" : nextCount % 2 === 1 ? "loves me" : "loves me not";
-    setPulled((prev) => { const n = [...prev]; n[index] = true; return n; });
+    setPulled([...pulledRef.current]);
     setPetalWord(text);
     setPetalFinal(isFinal);
     playChime("petal");
@@ -382,7 +385,7 @@ export default function OpenWhenYouMissMeSohSohDemo() {
       timers.current.push(window.setTimeout(() => setShowWash(true), 900));
       timers.current.push(window.setTimeout(() => { setShowWash(false); go("confession"); }, 1700));
     }
-  }, [go, playChime, pulled, stage]);
+  }, [go, playChime, stage]);
 
   useEffect(() => {
     if (stage !== "confession" || reduceMotion) return;
@@ -761,7 +764,7 @@ export default function OpenWhenYouMissMeSohSohDemo() {
 
         <div className={styles.controls} aria-label="Experience controls">
           <button type="button" className={styles.pillBtn} onClick={replay}><RotateCcw size={15} /> Replay intro</button>
-          <button type="button" className={`${styles.pillBtn} ${stage === "petals" ? styles.pillBtnActive : ""}`} onClick={() => { clearTimers(); setShowWash(false); setPetalWord(null); setFalling([]); setPulled(Array(PETAL_COUNT).fill(false)); go("petals"); }}>Bouquet</button>
+          <button type="button" className={`${styles.pillBtn} ${stage === "petals" ? styles.pillBtnActive : ""}`} onClick={() => { clearTimers(); setShowWash(false); setPetalWord(null); setFalling([]); pulledRef.current = Array(PETAL_COUNT).fill(false); setPulled([...pulledRef.current]); go("petals"); }}>Bouquet</button>
           <button type="button" className={`${styles.pillBtn} ${stage === "desk" ? styles.pillBtnActive : ""}`} onClick={() => go("desk")}>Desk</button>
           <button type="button" className={styles.pillBtn} onClick={() => { go("desk"); setLetterOpen(true); }}>Open letter</button>
           <button type="button" className={`${styles.pillBtn} ${soundOn ? styles.pillBtnActive : ""}`} onClick={() => { setSoundOn((v) => { if (v) { stopMusic(); } return !v; }); }}>{soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />} Sound {soundOn ? "on" : "off"}</button>
@@ -770,6 +773,7 @@ export default function OpenWhenYouMissMeSohSohDemo() {
     </main>
   );
 }
+
 
 
 
