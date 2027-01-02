@@ -227,15 +227,18 @@ function PhotoArt({ hue, label }: { hue: number; label: string }) {
   );
 }
 
-function playTone(ctx: AudioContext, freq: number, start: number, dur: number, gain: number, type: OscillatorType = "sine") {
+function playTone(ctx: AudioContext, destination: AudioNode, freq: number, start: number, dur: number, gain: number, type: OscillatorType = "sine") {
   const osc = ctx.createOscillator();
   const g = ctx.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, start);
+  const attack = Math.min(0.025, dur * 0.15);
+  const release = Math.min(0.28, dur * 0.4);
   g.gain.setValueAtTime(0.0001, start);
-  g.gain.exponentialRampToValueAtTime(gain, start + 0.03);
+  g.gain.linearRampToValueAtTime(gain, start + attack);
+  g.gain.setValueAtTime(gain, Math.max(start + attack, start + dur - release));
   g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  osc.connect(g).connect(ctx.destination);
+  osc.connect(g).connect(destination);
   osc.start(start);
   osc.stop(start + dur + 0.05);
 }
@@ -262,6 +265,7 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const zTop = useRef(10);
   const timers = useRef<number[]>([]);
   const audioRef = useRef<AudioContext | null>(null);
+  const masterRef = useRef<GainNode | null>(null);
   const musicTimer = useRef<number | null>(null);
   const musicStep = useRef(0);
 
@@ -281,7 +285,20 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const ensureAudio = useCallback(async () => {
     if (typeof window === "undefined") return null;
     const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!audioRef.current) audioRef.current = new Ctx();
+    if (!audioRef.current) {
+      const ctx = new Ctx();
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -10;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 4;
+      compressor.attack.value = 0.005;
+      compressor.release.value = 0.12;
+      const master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(compressor).connect(ctx.destination);
+      audioRef.current = ctx;
+      masterRef.current = master;
+    }
     if (audioRef.current.state === "suspended") await audioRef.current.resume();
     return audioRef.current;
   }, []);
@@ -289,32 +306,34 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const playChime = useCallback(async (kind: "petal" | "seal" | "open") => {
     if (!soundOn) return;
     const ctx = await ensureAudio();
-    if (!ctx) return;
+    const master = masterRef.current;
+    if (!ctx || !master) return;
     const now = ctx.currentTime;
     if (kind === "petal") {
-      playTone(ctx, 523.25, now, 0.35, 0.04);
-      playTone(ctx, 783.99, now + 0.04, 0.4, 0.025);
+      playTone(ctx, master, 523.25, now, 0.45, 0.16);
+      playTone(ctx, master, 783.99, now + 0.04, 0.5, 0.11);
     } else if (kind === "seal") {
-      playTone(ctx, 392, now, 0.5, 0.035);
-      playTone(ctx, 587.33, now + 0.05, 0.6, 0.03);
-      playTone(ctx, 783.99, now + 0.1, 0.7, 0.02);
+      playTone(ctx, master, 392, now, 0.6, 0.15);
+      playTone(ctx, master, 587.33, now + 0.05, 0.7, 0.12);
+      playTone(ctx, master, 783.99, now + 0.1, 0.8, 0.1);
     } else {
-      [261.63, 329.63, 392, 523.25].forEach((f, i) => playTone(ctx, f, now + i * 0.08, 0.5, 0.02));
+      [261.63, 329.63, 392, 523.25].forEach((f, i) => playTone(ctx, master, f, now + i * 0.08, 0.55, 0.11));
     }
   }, [ensureAudio, soundOn]);
 
   const startMusic = useCallback(async () => {
     const ctx = await ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !masterRef.current) return;
     stopMusic();
     setMusicPlaying(true);
     const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
     const tick = () => {
       const c = audioRef.current;
-      if (!c) return;
+      const master = masterRef.current;
+      if (!c || !master) return;
       const n = notes[musicStep.current % notes.length];
-      playTone(c, n, c.currentTime, 1.1, 0.018, "triangle");
-      playTone(c, n / 2, c.currentTime, 1.2, 0.008, "sine");
+      playTone(c, master, n, c.currentTime, 1.1, 0.1, "triangle");
+      playTone(c, master, n / 2, c.currentTime, 1.2, 0.055, "sine");
       musicStep.current += 1;
     };
     tick();
@@ -420,26 +439,24 @@ export default function OpenWhenYouMissMeSohSohDemo() {
   const toggleVoice = useCallback(async () => {
     if (voicePlaying) { setVoicePlaying(false); return; }
     setVoicePlaying(true);
-    if (soundOn) {
-      const ctx = await ensureAudio();
-      if (ctx) {
-        const now = ctx.currentTime;
-        [440, 554.37, 659.25].forEach((f, i) => playTone(ctx, f, now + i * 0.12, 0.25, 0.015, "sine"));
-      }
+    const ctx = await ensureAudio();
+    const master = masterRef.current;
+    if (ctx && master) {
+      const now = ctx.currentTime;
+      [440, 554.37, 659.25].forEach((f, i) => playTone(ctx, master, f, now + i * 0.12, 0.35, 0.09, "sine"));
     }
-  }, [ensureAudio, soundOn, voicePlaying]);
+  }, [ensureAudio, voicePlaying]);
 
   const toggleSong = useCallback(async () => {
     if (songPlaying) { setSongPlaying(false); return; }
     setSongPlaying(true);
-    if (soundOn) {
-      const ctx = await ensureAudio();
-      if (ctx) {
-        const now = ctx.currentTime;
-        [196, 246.94, 293.66, 392].forEach((f, i) => playTone(ctx, f, now + i * 0.1, 0.35, 0.018, "triangle"));
-      }
+    const ctx = await ensureAudio();
+    const master = masterRef.current;
+    if (ctx && master) {
+      const now = ctx.currentTime;
+      [196, 246.94, 293.66, 392].forEach((f, i) => playTone(ctx, master, f, now + i * 0.1, 0.45, 0.11, "triangle"));
     }
-  }, [ensureAudio, songPlaying, soundOn]);
+  }, [ensureAudio, songPlaying]);
 
   useEffect(() => {
     if (!voicePlaying) return;
