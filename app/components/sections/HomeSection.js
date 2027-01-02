@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -47,8 +47,10 @@ export default function HomeSection({ settings = {}, photos = [] }) {
           <Link href="/new-year-2027" className="modern-button px-6 py-3 font-semibold">🎆 New Year 2027</Link>
           <Link href="/flores-2027" className="modern-button px-6 py-3 font-semibold">🌸 2027 Flower Gift</Link>
           <Link href="/new-year-2027-soh-soh" className="modern-button px-6 py-3 font-semibold">✨ 2027 Love Galaxy</Link>
+          <Link href="/open-when-you-miss-me-soh-soh" className="modern-button px-6 py-3 font-semibold">💌 Open When You Miss Me</Link>
         </div>
       </div>
     </section>
   );
 }
+

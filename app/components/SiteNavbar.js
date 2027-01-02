@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -45,6 +45,7 @@ const GIFT_LINKS = [
   { href: "/new-year-2027", label: "🎆 New Year 2027", short: "2027", icon: Sparkles },
   { href: "/flores-2027", label: "🌸 2027 Flower Gift", short: "Flowers", icon: Flower2 },
   { href: "/new-year-2027-soh-soh", label: "✨ 2027 Love Galaxy", short: "Galaxy", icon: Heart },
+  { href: "/open-when-you-miss-me-soh-soh", label: "💌 Open When You Miss Me", short: "Miss Me", icon: MessageCircleHeart },
 ];
 
 const DEFAULT_MOBILE_TABS = ["home", "gallery", "memories", "gift", "more"];
@@ -375,3 +376,4 @@ export default function SiteNavbar({ siteName = "Soh Soh", pages = [], mobileTab
     </div>
   );
 }
+
